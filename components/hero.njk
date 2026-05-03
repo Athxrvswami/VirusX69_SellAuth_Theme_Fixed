@@ -1,0 +1,917 @@
+{% if properties.background_image == 'DEFAULT' %}
+  {% set bgImageUrl = 'hero.jpg' | assetUrl %}
+{% else %}
+  {% set bgImageUrl = properties.background_image | imageUrl %}
+{% endif %}
+
+<section class="hero alignment-{{ properties.alignment }} height-{{ properties.height }} component nexus-hero" data-component-id="{{ componentId }}">
+  <div class="nexus-background">
+    <div class="nexus-grid"></div>
+    <div class="nexus-glow"></div>
+    <div class="nexus-corner nexus-corner-tl"></div>
+    <div class="nexus-corner nexus-corner-tr"></div>
+    <div class="nexus-corner nexus-corner-bl"></div>
+    <div class="nexus-corner nexus-corner-br"></div>
+  </div>
+
+  <div class="container">
+    <div class="content">
+      <div class="nexus-badge">
+        {{ properties.badge_text | renderString }}
+      </div>
+      
+      <h1 class="hero-title">
+        {{ properties.title | renderString }}
+      </h1>
+      
+      <p class="hero-subtitle">
+        {{ properties.subtitle | renderString }}
+      </p>
+
+      {% if properties.show_searchbar %}
+      <div class="form-group fake-searchbar nexus-searchbar" data-bs-toggle="modal" data-bs-target="#searchModal" role="button">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"></path></svg>
+        <input type="text" class="form-control" placeholder="Search for products..." readonly>
+      </div>
+      {% endif %}
+
+      <div class="nexus-cta-wrapper">
+        {% if properties.cta and properties.cta_text %}
+        <a href="{{ properties.cta | shopUrl }}" class="btn nexus-btn-glass">
+          <span class="btn-text">{{ properties.cta_text }}</span>
+          <svg
+            class="btn-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
+            />
+          </svg>
+        </a>
+        {% endif %}
+        {% if properties.cta_2 and properties.cta_text_2 %}
+        <a href="{{ properties.cta_2 | shopUrl }}" class="btn nexus-btn-glass">
+          <span class="btn-text">{{ properties.cta_text_2 }}</span>
+          <svg
+            class="btn-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z"
+            />
+          </svg>
+        </a>
+        {% endif %}
+      </div>
+
+      <div class="nexus-stats">
+        {% if properties.show_total_customers %}
+        <div class="nexus-stat-item">
+          <div class="nexus-stat-value">{{ shop.total_customers }}</div>
+          <div class="nexus-stat-label">Loyal Customers</div>
+        </div>
+        {% endif %}
+        {% if properties.show_products_sold %}
+        <div class="nexus-stat-item">
+          <div class="nexus-stat-value">{{ shop.products_sold }}</div>
+          <div class="nexus-stat-label">Products Sold</div>
+        </div>
+        {% endif %}
+        {% if properties.show_support %}
+        <div class="nexus-stat-item">
+          <div class="nexus-stat-value">24/7</div>
+          <div class="nexus-stat-label">Support</div>
+        </div>
+        {% endif %}
+        {% if properties.show_feedback_rating %}
+        <div class="nexus-stat-item">
+          <div class="nexus-stat-value">{{ shop.average_rating }}★</div>
+          <div class="nexus-stat-label">Rating</div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    {% if properties.side_image %}
+    <div class="image nexus-side-image">
+      <img src="{{ properties.side_image | imageUrl }}" alt="" class="img-fluid">
+    </div>
+    {% else %}
+    <div></div>
+    {% endif %}
+  </div>
+  {% if properties.show_searchbar %}
+  <div class="modal fade search-modal" id="searchModal" x-data="searchModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="form-group searchbar">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#000000" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"></path></svg>
+            <input type="text" class="form-control" placeholder="Search for products..." x-model="term">
+          </div>
+        </div>
+        <div class="modal-body">
+  <div class="products" x-ref="productsContainer">
+    {% for product in sortedItems %}
+      {% if product.type != 'group' %}
+        <a href="{{ ('/product/' + product.path) | shopUrl }}" class="product" data-title="{{ product.name }}">
+          
+          <div class="left">
+            
+            <div class="image">
+              {% if product.image_urls|length > 0 %}
+                <img src="{{ product.image_urls[0] }}" class="img-fluid" alt="{{ product.name }}" loading="lazy" />
+              {% elif product.image_url %}
+                <img src="{{ product.image_url }}" class="img-fluid" alt="{{ product.name }}" loading="lazy" />
+              {% else %}
+                <div class="product-img-placeholder" style="color: {{ global.properties.theme_color }};">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 256 256">
+                    <path fill="currentColor" d="m222.72 67.91l-88-48.18a13.9 13.9 0 0 0-13.44 0l-88 48.18A14 14 0 0 0 26 80.18v95.64a14 14 0 0 0 7.28 12.27l88 48.18a13.92 13.92 0 0 0 13.44 0l88-48.18a14 14 0 0 0 7.28-12.27V80.18a14 14 0 0 0-7.28-12.27ZM127 30.25a2 2 0 0 1 1.92 0L212.51 76l-33.94 18.57l-84.52-46.26ZM122 223l-83-45.43a2 2 0 0 1-1-1.75V86.66l84 46ZM43.49 76l38.07-20.85l84.51 46.26L128 122.24ZM218 175.82a2 2 0 0 1-1 1.75L134 223v-90.36l36-19.71V152a6 6 0 0 0 12 0v-45.63l36-19.71Z"/>
+                  </svg>
+                </div>
+              {% endif %}
+            </div>
+
+            <div class="text">
+              <h3 class="product-name">{{ product.name }}</h3>
+              {% if product.product_badges.card|length > 0 %}
+                <div class="badges-1">
+                  {% for badge in product.product_badges.card %}
+                    <div 
+                      class="badge-1" 
+                      style="background-color: {{ badge.color }};" 
+                      data-text="{{ badge.label }}"
+                    >
+                      {% if badge.icon %}<i class="{{ badge.icon }}"></i>{% endif %}
+                      {{ badge.label }}
+                    </div>
+                  {% endfor %}
+                </div>
+              {% endif %}
+              <p class="product-stock text-primary">
+                {% if product.stock === 0 %}
+                  Out of Stock
+                {% elif product.hide_stock_count %}
+                  In Stock
+                {% elif product.stock === -1 %}
+                  <span class="stock-unlimited">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256">
+                      <path d="M248,128a56,56,0,0,1-95.6,39.6l-.33-.35L92.12,99.55a40,40,0,1,0,0,56.9l8.52-9.62a8,8,0,1,1,12,10.61l-8.69,9.81-.33.35a56,56,0,1,1,0-79.2l.33.35,59.95,67.7a40,40,0,1,0,0-56.9l-8.52,9.62a8,8,0,1,1-12-10.61l8.69-9.81.33-.35A56,56,0,0,1,248,128Z"/>
+                    </svg>
+                    In Stock
+                  </span>
+                {% else %}
+                  {{ product.stock }} In Stock
+                {% endif %}
+              </p>
+
+              <p class="product-price">
+                <span class="price-label">Price:</span>
+                {% if product.min_price != product.max_price %}
+                  <span x-text="appCurrency.format({{ product.min_price }}, '{{ product.currency }}')"></span>
+                  <span class="price-separator"> - </span>
+                  <span x-text="appCurrency.format({{ product.max_price }}, '{{ product.currency }}')"></span>
+                {% elif product.min_price %}
+                  <span x-text="appCurrency.format({{ product.min_price }}, '{{ product.currency }}')"></span>
+                {% else %}
+                  <span class="no-price">-</span>
+                {% endif %}
+
+                {% if product.min_price_slash and product.max_price_slash and product.min_price_slash != product.max_price_slash %}
+                  <s class="price-slash">
+                    <span x-text="appCurrency.format({{ product.min_price_slash }}, '{{ product.currency }}')"></span>
+                    <span class="price-separator"> - </span>
+                    <span x-text="appCurrency.format({{ product.max_price_slash }}, '{{ product.currency }}')"></span>
+                  </s>
+                {% elif product.min_price_slash %}
+                  <s class="price-slash">
+                    <span x-text="appCurrency.format({{ product.min_price_slash }}, '{{ product.currency }}')"></span>
+                  </s>
+                {% endif %}
+              </p>
+            </div>
+          </div>
+
+          <div class="right">
+            <svg width="24px" height="24px" class="arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M11 16L15 12M15 12L11 8M15 12H3M4.51555 17C6.13007 19.412 8.87958 21 12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C8.87958 3 6.13007 4.58803 4.51555 7" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+          </div>
+
+        </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    document.addEventListener('alpine:init', () => {
+      Alpine.data('searchModal', () => ({
+        term: '',
+        init() {
+          this.$watch('term', () => {
+            this.$refs.productsContainer.querySelectorAll('.product').forEach((product) => {
+              if (product.dataset.title.toLowerCase().includes(this.term.toLowerCase())) {
+                product.classList.remove('d-none');
+              } else {
+                product.classList.add('d-none');
+              }
+            });
+          });
+        }
+      }));
+    });
+
+    document.querySelector('.search-modal').addEventListener('shown.bs.modal', function() {
+      this.querySelector('.searchbar input').focus();
+    });
+  </script>
+  {% endif %}
+</section>
+
+<style>
+.nexus-hero {
+  background: #000000;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  padding: 4rem 0 2rem;
+}
+
+.nexus-background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform: translateY(-1rem);
+}
+
+.nexus-grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgb(255 0 255 / 6%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 0 255 / 6%) 1px, transparent 1px);
+  background-size: 50px 50px;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+}
+
+.nexus-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  background: rgb(255 0 255 / 12%);
+  border-radius: 50%;
+  filter: blur(80px);
+}
+.nexus-glow::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px;
+  height: 400px;
+  background: rgb(255 0 255 / 8%);
+  border-radius: 50%;
+  filter: blur(60px);
+}
+.nexus-glow::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200px;
+  height: 200px;
+  background: rgb(255 0 255 / 15%);
+  border-radius: 50%;
+  filter: blur(40px);
+}
+
+.nexus-corner {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border: 2px solid rgb(255 0 255 / 50%);
+  pointer-events: none;
+  box-sizing: border-box;
+}
+.nexus-corner-tl {
+  top: 3rem;
+  left: 2.5rem;
+  border-right: none;
+  border-bottom: none;
+}
+.nexus-corner-tr {
+  top: 3rem;
+  right: 2.5rem;
+  border-left: none;
+  border-bottom: none;
+}
+.nexus-corner-bl {
+  bottom: 0.5rem;
+  left: 2.5rem;
+  border-right: none;
+  border-top: none;
+}
+.nexus-corner-br {
+  bottom: 0.5rem;
+  right: 2.5rem;
+  border-left: none;
+  border-top: none;
+}
+
+.nexus-hero .container {
+  position: relative;
+  z-index: 10;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+  transform: translateY(-0.5rem);
+}
+
+.nexus-badge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: rgb(255 0 255 / 5%);
+  color: rgb(255 0 255);
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgb(255 0 255 / 15%);
+}
+
+.nexus-title {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(to right, #a855f7, #9333ea);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.nexus-subtitle {
+  font-size: clamp(1.125rem, 3vw, 1.5rem);
+  color: #d1d5db;
+  margin-bottom: 1.5rem;
+  max-width: 48rem;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+
+.nexus-cta-wrapper {
+  display: flex;
+  flex-direction: row;
+  gap: 0.75rem;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.nexus-btn-glass {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(55, 65, 81, 0.3);
+  color: #ffffff;
+  padding: 1rem 2.5rem;
+  font-size: 1rem;
+  border-radius: 0.75rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  min-width: 160px;
+  max-width: 220px;
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.nexus-btn-glass .btn-text {
+  transition: transform 0.3s ease;
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.nexus-btn-glass .btn-icon {
+  position: absolute;
+  right: 1.5rem;
+  width: 0.875rem;
+  height: 0.875rem;
+  opacity: 0;
+  transform: translateX(15px);
+  transition: all 0.3s ease;
+}
+.nexus-btn-glass:hover {
+  background: rgba(0, 0, 0, 0.6);
+  border-color: rgb(255 0 255);
+  color: #ffffff;
+  text-decoration: none;
+  transform: translateY(-1px);
+  box-shadow: 
+    0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.nexus-btn-glass:hover .btn-text {
+  transform: translateX(-15px);
+}
+.nexus-btn-glass:hover .btn-icon {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.nexus-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  max-width: 64rem;
+  margin: 1rem auto 0;
+  padding: 0;
+}
+@media (min-width: 768px) {
+  .nexus-stats {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+}
+.nexus-stat-item {
+  text-align: center;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(55, 65, 81, 0.2);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  transition: all 0.3s ease;
+  box-shadow: 
+    0 2px 4px -1px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+@media (min-width: 640px) {
+  .nexus-stat-item {
+    padding: 1rem 1.5rem;
+  }
+}
+.nexus-stat-item:hover {
+  background: rgba(0, 0, 0, 0.4);
+  border-color: rgb(255 0 255 / 44%);
+  transform: translateY(-1px);
+}
+.nexus-stat-value {
+  font-size: clamp(1.5rem, 4vw, 1.875rem);
+  font-weight: 700;
+  color: rgb(255 0 255);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+.nexus-stat-label {
+  color: #9ca3af;
+  font-size: clamp(0.75rem, 2vw, 0.875rem);
+  font-weight: 400;
+}
+
+.nexus-searchbar {
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgb(255 0 255 / 30%);
+  border-radius: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.nexus-searchbar input {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+}
+.nexus-searchbar input::placeholder {
+  color: #9ca3af;
+}
+
+.nexus-modal-content {
+  background: #111827;
+  border: 1px solid #374151;
+}
+.nexus-modal-header {
+  border-bottom: 1px solid #374151;
+}
+.nexus-modal-searchbar {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgb(255 0 255 / 2%);
+  border-radius: 0.5rem;
+}
+.nexus-modal-searchbar input {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+}
+.nexus-modal-body {
+  background: #111827;
+}
+.nexus-product-item {
+  background: rgba(31, 41, 55, 0.5);
+  border: 1px solid #374151;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+}
+.nexus-product-item:hover {
+  border-color: rgb(255 0 255 / 5%);
+  background: rgba(31, 41, 55, 0.7);
+}
+.nexus-placeholder {
+  color: #559bf7;
+}
+
+.nexus-side-image {
+  margin-top: 2rem;
+}
+
+@media (max-width: 640px) {
+  .nexus-corner {
+    width: 40px;
+    height: 40px;
+    border-width: 1.5px;
+  }
+  .nexus-corner-tl,
+  .nexus-corner-bl {
+    left: 0.75rem;
+  }
+  .nexus-corner-tr,
+  .nexus-corner-br {
+    right: 0.75rem;
+  }
+  .nexus-corner-tl,
+  .nexus-corner-tr {
+    top: 1.25rem;
+  }
+  .nexus-corner-bl,
+  .nexus-corner-br {
+    bottom: 0.25rem;
+  }
+  .nexus-hero {
+    padding: 2.2rem 0 1rem;
+    min-height: 70vh;
+  }
+  .nexus-cta-wrapper {
+    flex-direction: row;
+    gap: 0.5rem;
+  }
+  .nexus-btn-glass {
+    padding: 0.7rem 1rem;
+    font-size: 0.98rem;
+    min-width: 100px;
+    max-width: 48vw;
+  }
+}
+
+.hero-title {
+  font-size: 3.5rem !important;
+  font-weight: 700;
+}
+
+.hero-color {
+  background: linear-gradient(to right, rgb(255 0 255 / 63%), rgb(255 0 255));
+  background-clip: text;
+  color: transparent;
+  font-size: 3.5rem !important;
+}
+
+.hero-subtitle {
+  max-width: 42rem;
+  font-size: 1.07rem;
+  line-height: 1.7;
+  color: #d1d5db;
+  margin: 0 auto;
+  margin-top: 1.5rem;
+  margin-bottom: 2rem !important;
+  text-align: center;
+  opacity: 1;
+}
+  .modal-body .products {
+    display: flex;
+    padding: 0.25rem 0;
+    overflow: hidden;
+  }
+
+  .modal-body .product {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.2s ease;
+    text-decoration: none;
+    color: inherit;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .modal-body .product:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+  }
+
+
+  .product .image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-img-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .product .badges {
+    position: absolute;
+    top: 0.25rem;
+    left: 0.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    z-index: 2;
+  }
+
+  .product .badge {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.1rem 0.35rem;
+    border-radius: 0.35rem;
+    font-size: 0.6rem;
+    font-weight: 600;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    max-width: 50px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .product .text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .product-name {
+    margin: 0 0 0.2rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .product-stock {
+    margin: 0 0 0.2rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .product-price {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .price-label {
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.8);
+    margin-right: 0.3rem;
+  }
+
+  .price-separator {
+    margin: 0 0.2rem;
+    opacity: 0.7;
+  }
+
+  .price-slash {
+    margin-left: 0.4rem;
+    opacity: 0.5;
+    font-size: 0.75rem;
+  }
+
+  .no-price {
+    opacity: 0.5;
+  }
+
+  .stock-unlimited {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    font-weight: 600;
+  }
+
+  .stock-unlimited svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .product .right {
+    margin-left: auto;
+    padding-left: 0.75rem;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  .product .right .arrow-icon {
+    width: 28px;
+    height: 28px;
+    color: var(--bs-primary, #0d6efd);
+    transition: transform 0.2s ease;
+  }
+
+  .product:hover .right .arrow-icon {
+    transform: translateX(3px);
+  }
+
+  @media (max-width: 576px) {
+    .modal-body .product {
+      padding: 0.6rem;
+      gap: 0.6rem;
+      border-radius: 0.625rem;
+    }
+
+    .product .image {
+      width: 48px;
+      height: 48px;
+      border-radius: 0.4rem;
+    }
+
+    .product-name {
+      font-size: 0.9rem;
+    }
+
+    .product-stock,
+    .product-price {
+      font-size: 0.75rem;
+    }
+
+    .product .right {
+      padding-left: 0.5rem;
+    }
+
+    .product .right .arrow-icon {
+      width: 24px;
+      height: 24px;
+    }
+
+    .product * {
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .product .badge {
+      font-size: 0.55rem;
+      padding: 0.075rem 0.25rem;
+      max-width: 40px;
+    }
+  }
+
+  .modal-body,
+  .modal-body * {
+    box-sizing: border-box;
+  }
+
+  .modal-body .products {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+
+.modal-backdrop {
+  background: rgba(0, 0, 0, 0.7) !important;
+  backdrop-filter: blur(3px) !important;
+  -webkit-backdrop-filter: blur(3px) !important;
+  transition: opacity 0.35s ease, backdrop-filter 0.35s ease;
+}
+
+.modal-backdrop.show {
+  opacity: 1 !important;
+  background: rgba(0, 0, 0, 0.7) !important;
+  backdrop-filter: blur(3px) !important;
+  -webkit-backdrop-filter: blur(3px) !important;
+}
+
+.search-modal .modal-content {
+  background: linear-gradient(to right, rgb(255 0 255 / 24%), #000306);
+  backdrop-filter: blur(3px) !important;
+  -webkit-backdrop-filter: blur(3px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: 1.25rem !important;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4) !important;
+  overflow: hidden;
+}
+
+.modal.fade .modal-dialog {
+  transform: translateY(-50px);
+}
+.modal.show .modal-dialog {
+  transform: translateY(0);
+}
+
+.search-modal .modal-header {
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 1.25rem 1.5rem;
+  backdrop-filter: blur(10px);
+}
+
+.search-modal .modal-body {
+  padding: 1.25rem 1.5rem;
+  max-height: 68vh;
+  overflow-y: auto;
+}
+
+.search-modal .modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+.search-modal .modal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+.search-modal .modal-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 3px;
+}
+.search-modal .modal-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.modal.fade .modal-dialog {
+  transition: transform 0.3s ease-out;
+}
+.modal.show .modal-dialog {
+  transition: transform 0.3s ease-in;
+}
+.badges-1 {
+    top: 1.25rem;
+    left: 0.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    z-index: 2;
+}
+.products .badge-1 {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.1rem 0.35rem;
+    border-radius: 0.35rem;
+    font-size: 0.6rem;
+    font-weight: 600;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    max-width: fit-content;
+}
+</style>

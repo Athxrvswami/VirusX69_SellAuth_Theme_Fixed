@@ -1,0 +1,255 @@
+<section class="center-3d-hero component" data-component-id="{{ componentId }}">
+<div class="hero-back-text">
+  {% if properties.title %}
+  <h2>{{ properties.title | renderString }}</h2>
+  {% endif %}
+  {% if properties.text %}
+  <p>{{ properties.text | renderString }}</p>
+  {% endif %}
+</div>
+<div class="model-viewer-container">
+  <model-viewer
+  src="{{ properties.model_src }}"
+  auto-rotate
+  auto-rotate-delay="0"
+  rotation-per-second="38deg"
+  interaction-prompt="none"
+  disable-tap
+  disable-zoom
+  camera-controls="false"
+  shadow-intensity="0"
+  alt="3D Model"
+></model-viewer>
+</div>
+<div class="hero-content">
+  {% if properties.cta and properties.cta_text %}
+  <a href="{{ properties.cta | shopUrl }}" class="hero-btn">
+    {{ properties.cta_text }}
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" 
+         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14M12 5l7 7-7 7"/>
+    </svg>
+  </a>
+  {% endif %}
+</div>
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+</section>
+<style>
+  .center-3d-hero {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .center-3d-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.95) 0%,
+      rgba(0, 0, 0, 0.7) 25%,
+      rgba(0, 0, 0, 0.3) 60%,
+      rgba(0, 0, 0, 0) 100%
+    );
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .hero-back-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 1;
+    pointer-events: none;
+    width: 95%;
+    max-width: 1400px;
+  }
+
+  .hero-back-text h2 {
+    font-size: clamp(4rem, 10vw, 9rem);
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    line-height: 1;
+  }
+
+  .hero-back-text p {
+    font-size: clamp(1.3rem, 3vw, 2.2rem);
+    max-width: 1000px;
+    margin: 0 auto;
+    line-height: 1.5;
+    letter-spacing: 1px;
+  }
+
+  .model-viewer-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 30px 0;
+    overflow: hidden;
+  }
+
+  model-viewer {
+    width: 100vw;
+    height: 110%;
+    max-width: 1400px;
+    background: transparent;
+    pointer-events: auto;
+  }
+
+  .model-viewer-container::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60%;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.4) 35%,
+      rgba(0, 0, 0, 0.8) 100%
+    );
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 4;
+    text-align: center;
+    margin-top: -100px;
+    max-width: 900px;
+    padding: 0 20px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(2.2rem, 6vw, 5rem);
+    font-weight: 900;
+    color: white;
+    margin-bottom: 25px;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+  }
+
+  .hero-content p {
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 45px;
+    line-height: 1.8;
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 52px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.08));
+    backdrop-filter: blur(15px);
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    border-radius: 14px;
+    color: white;
+    text-decoration: none;
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    overflow: hidden;
+  }
+
+  .hero-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.12));
+    border-radius: 14px;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    z-index: -1;
+  }
+
+  .hero-btn:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.15));
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-3px);
+  }
+
+  .hero-btn:hover::before {
+    opacity: 1;
+  }
+
+  @media (max-width: 1200px) {
+    model-viewer {
+      width: 95vw;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .center-3d-hero {
+      padding: 40px 0;
+    }
+
+    .model-viewer-container {
+      height: 55vh;
+      margin: 20px 0;
+    }
+
+    model-viewer {
+      width: 100vw;
+    }
+
+    .hero-btn {
+      padding: 16px 40px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .center-3d-hero {
+      padding: 30px 0;
+    }
+
+    .model-viewer-container {
+      height: 45vh;
+    }
+
+    .hero-content {
+      margin-top: 30px;
+    }
+
+    .hero-btn {
+      padding: 14px 32px;
+      font-size: 1rem;
+    }
+  }
+</style>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const modelViewer = document.querySelector('model-viewer');
+    function updateCameraControls() {
+      if (window.innerWidth <= 768) {
+        modelViewer.removeAttribute('camera-controls');
+      } else {
+        modelViewer.setAttribute('camera-controls', 'false');
+      }
+    }
+    updateCameraControls();
+    window.addEventListener('resize', updateCameraControls);
+  });
+</script>

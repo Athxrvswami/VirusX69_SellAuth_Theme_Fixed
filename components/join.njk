@@ -1,0 +1,84 @@
+<section class="discord-cta component" data-component-id="{{ componentId }}">
+  <div class="container">
+    <div class="discord-cta-box">
+      <div class="cta-left">
+        <h2 class="discord-cta-title">{{ properties.title }}</h2>
+        <p class="discord-cta-text">{{ properties.text }}</p>
+      </div>
+
+      <div class="cta-right">
+        <a href="{{ properties.button_link }}" class="discord-btn">
+          {% if properties.button_icon %}
+            <i class="{{ properties.button_icon }}" style="margin-right:6px;"></i>
+          {% endif %}
+          <span class="discord-btn-text">{{ properties.button_text }}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.discord-cta {
+  padding: 2rem 0;
+}
+
+.discord-cta-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.8rem 2.4rem;
+  border-radius: 14px;
+  background: rgb(255 0 255 / 8%);
+  border: 1px solid rgb(255 0 255 / 40%);
+}
+
+.cta-left {
+  max-width: 65%;
+}
+
+.discord-cta-title {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: white;
+  margin: 0 0 0.5rem 0;
+}
+
+.discord-cta-text {
+  font-size: 1rem;
+  opacity: 0.85;
+  color: white;
+  margin: 0;
+  max-width: 600px;
+}
+
+.discord-btn {
+  background: rgb(255 0 255);
+  padding: 0.75rem 1.8rem;
+  border-radius: 10px;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: 0.25s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+}
+
+.discord-btn:hover {
+  background: rgb(255 0 255 / 85%);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .discord-cta-box {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.2rem;
+  }
+
+  .cta-left {
+    max-width: 100%;
+  }
+}
+</style>

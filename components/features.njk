@@ -1,0 +1,175 @@
+<section class="about-features container component py-20 px-3 px-md-4" id="feature" data-component-id="{{ componentId }}">
+  <div class="about-wrapper position-relative overflow-hidden">
+    <div class="glow-inner"></div>
+
+    <div class="about-text position-relative z-10">
+      {% if properties.title %}
+        <h2 class="mb-3">{{ properties.title | renderString }}</h2>
+      {% endif %}
+      {% if properties.subtitle %}
+        <p class="mb-0">{{ properties.subtitle | renderString }}</p>
+      {% endif %}
+    </div>
+    <div class="feature-divider"></div>
+    <div class="features-list position-relative z-10">
+      {% for feature in properties.features %}
+        <div class="feature-box">
+          <div class="icon">
+            <i class="{{ feature.icon }}"></i>
+          </div>
+          <div class="text">
+            <h4 class="mb-1">{{ feature.title | renderString }}</h4>
+            <p class="mb-0">{{ feature.description | renderString }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-features {
+    background: transparent;
+    color: #fff;
+  }
+  .about-wrapper {
+    display: grid;
+    background: rgb(255 0 255 / 8%);
+    border: 1px solid rgb(255 0 255 / 40%);
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  @media (min-width: 992px) {
+    .about-wrapper {
+      grid-template-columns: 1fr 1px 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+  }
+  .about-text {
+    min-width: 0;
+  }
+  .glow-inner {
+    position: absolute;
+    top: -25%;
+    left: -25%;
+    width: 500px;
+    height: 500px;
+    background: rgb(255 0 255 / 58%);
+    opacity: 0.75;
+    filter: blur(160px);
+    pointer-events: none;
+    z-index: 1;
+    border-radius: 9999px;
+    transform: translateZ(0);
+  }
+  .z-10 { z-index: 10; }
+  .about-text h2 {
+    font-weight: 700;
+    font-size: 1.75rem;
+    margin-bottom: 0.75rem;
+    color: #fff;
+  }
+  .about-text p {
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.7;
+    font-size: 1rem;
+    max-width: 100%;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+  }
+  .feature-divider {
+    width: 1px;
+    background: linear-gradient(to bottom, 
+      transparent 0%, 
+      rgba(255, 255, 255, 0.15) 20%, 
+      rgba(255, 255, 255, 0.3) 50%, 
+      rgba(255, 255, 255, 0.15) 80%, 
+      transparent 100%
+    );
+    align-self: stretch;
+    margin: 0 1.5rem;
+    display: none;
+  }
+  @media (min-width: 992px) {
+    .feature-divider {
+      display: block;
+    }
+  }
+  .features-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .features-list {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem 2rem;
+    }
+  }
+  .feature-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    transition: transform 0.2s ease;
+  }
+  .feature-box:hover {
+    transform: translateY(-2px);
+  }
+  .feature-box .icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: rgb(255 0 255 / 15%);
+    border: 1px solid rgb(255 0 255 / 20%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgb(255 0 255);
+    font-size: 1.4rem;
+    transition: all 0.2s ease;
+  }
+  .feature-box:hover .icon {
+    background: rgb(255 0 255 / 25%);
+    border-color: rgb(255 0 255 / 40%);
+    transform: scale(1.05);
+  }
+  .feature-box h4 {
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 0.25rem;
+    font-size: 1.1rem;
+  }
+  .feature-box p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 0;
+  }
+  @media (max-width: 576px) {
+    .about-wrapper {
+      padding: 2rem 1.5rem;
+      border-radius: 14px;
+    }
+    .about-text h2 {
+      font-size: 1.5rem;
+    }
+    .feature-box .icon {
+      width: 44px;
+      height: 44px;
+      font-size: 1.3rem;
+    }
+    .glow-inner {
+      width: 350px;
+      height: 350px;
+      top: -35%;
+      left: -35%;
+      filter: blur(130px);
+      opacity: 0.65;
+    }
+  }
+</style>

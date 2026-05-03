@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <script>
+      (function() {
+        const theme = localStorage.getItem('theme') || 'dark';
+        if (theme === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+    <title>{{ shop.name if shop and shop.name else 'virusx69' }}</title>
+    <meta content="{{ shop.description if shop and shop.description else 'virusx69 - Premium digital products' }}" name="description"/>
+    <meta content="{{ shop.name if shop and shop.name else 'virusx69' }}" property="og:title"/>
+    <meta content="{{ shop.description if shop and shop.description else 'virusx69 - Premium digital products' }}" property="og:description"/>
+    <meta content="{{ shop.image_url if shop and shop.image_url else ('838911.webp' | assetUrl) }}" property="og:image"/>
+    <meta content="{{ shop.name if shop and shop.name else 'virusx69' }}" name="twitter:title"/>
+    <meta content="{{ shop.description if shop and shop.description else 'virusx69 - Premium digital products' }}" name="twitter:description"/>
+    <meta content="summary" name="twitter:card"/>
+    <link href="{{ shop.image_url if shop and shop.image_url else ('838911.webp' | assetUrl) }}" rel="icon" type="image/png"/>
+    <meta content="#00d4ff" name="theme-color"/>
+    <link href="{{ 'css2' | assetUrl }}" rel="stylesheet"/>
+    <link href="{{ 'material-symbols.css' | assetUrl }}" rel="stylesheet"/>
+    <link href="{{ 'bootstrap.min.css' | assetUrl }}" rel="stylesheet"/>
+    <link href="{{ 'choices.min.css' | assetUrl }}" rel="stylesheet"/>
+    <link href="{{ 'all.min.css' | assetUrl }}" rel="stylesheet"/>
+    <link href="{{ 'pro.css' | assetUrl }}" rel="stylesheet"/>
+    <link href="{{ 'custom.css' | assetUrl }}" rel="stylesheet"/>
+    <style id="theme-styles">
+      :root {
+        --cl-accent: #00d4ff;
+        --cl-accent-rgb: 0,212,255;
+        --cl-background-primary: #0a0c10;
+        --cl-background-primary-rgb: 10,12,16;
+        --cl-background-secondary: #00d4ff1a;
+        --cl-background-secondary-rgb: 0,212,255,0.1;
+        --cl-border: #00d4ff1a;
+        --cl-border-rgb: 0,212,255,0.1;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="wipe"></div>
+    <div id="cursor-h"></div>
+    <div id="cursor-v"></div>
+    <div id="cursor-cross"></div>
+    <div id="cursor-coords">X:0000 Y:0000</div>
+    <div id="scroll-progress"></div>
+    <div class="monolith-grid"></div>
+    <div class="noise-overlay"></div>
+    <div id="mobile-menu-overlay">
+<div class="mobile-menu-header">
+<div class="nav-logo">
+     virusx69
+    </div>
+<button class="theme-toggle" id="mobile-menu-close">
+<span class="material-symbols-outlined">
+      close
+     </span>
+</button>
+</div>
+<div class="mobile-menu-content">
+<div class="mobile-menu-links">
+<a class="mobile-menu-link" href="{{ '/' | shopUrl }}">
+      Home
+     </a>
+<a class="mobile-menu-link" href="{{ '/#products' | shopUrl }}">
+      Products
+     </a>
+<a class="mobile-menu-link" href="{{ '/feedback' | shopUrl }}">
+      Reviews
+     </a>
+<a class="mobile-menu-link" href="{{ '/status' | shopUrl }}">
+      Status
+     </a>
+<a class="mobile-menu-link" href="{{ '/blog' | shopUrl }}">
+      About Us
+     </a>
+</div>
+<div class="mobile-menu-footer">
+<div class="neon-line" style="width:100%; height:1px; opacity:0.2; margin-bottom:2rem;">
+</div>
+<p style="font-size:0.6rem; opacity:0.4; letter-spacing:0.3em;">
+      SYSTEM_ACCESS // MOBILE_PROTOCOL
+     </p>
+</div>
+</div>
+</div>
+    <div class="flex-wrapper" id="app" x-data="app">
+      <div>
+        <header class="sticky-top">
+<div class="announcement component" data-component-id="announcement" style="display: none;">
+</div>
+<nav class="monolith-nav" id="main-nav">
+<a class="nav-logo glitch" href="{{ '/' | shopUrl }}">
+       virusx69
+      </a>
+<div class="nav-links">
+<a class="nav-link" href="{{ '/' | shopUrl }}">
+        Home
+       </a>
+<a class="nav-link" href="{{ '/#products' | shopUrl }}">
+        Products
+       </a>
+<a class="nav-link" href="{{ '/feedback' | shopUrl }}">
+        Reviews
+       </a>
+<a class="nav-link" href="{{ '/status' | shopUrl }}">
+        Status
+       </a>
+<a class="nav-link" href="{{ '/blog' | shopUrl }}">
+        About Us
+       </a>
+</div>
+<div style="display:flex;gap:1rem;align-items:center;">
+<a class="theme-toggle" href="{{ '/cart' | shopUrl }}" style="text-decoration:none;position:relative;">
+<span class="material-symbols-outlined" style="font-size:1.2rem">
+         shopping_cart
+        </span>
+<span style="position: absolute; top: -4px; right: -4px; background: var(--accent); color: var(--bg); font-size: 0.6rem; font-weight: 900; width: 18px; height: 18px; display: none; align-items: center; justify-content: center; box-shadow: 0 0 10px var(--accent); border: 2px solid var(--bg); border-radius: 50% !important;" x-show="appCart.countWithQuantities &gt; 0" x-text="appCart.countWithQuantities">
+         0
+        </span>
+</a>
+<button class="theme-toggle" data-bs-target="#customer-login-modal" data-bs-toggle="modal">
+<span class="material-symbols-outlined" style="font-size:1.2rem">
+         login
+        </span>
+</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="theme-toggle">
+<span class="material-symbols-outlined" style="font-size:1.2rem">
+         dark_mode
+        </span>
+</button>
+<button aria-label="Open menu" class="theme-toggle d-lg-none" id="mobile-menu-toggle">
+<span class="material-symbols-outlined" style="font-size:1.2rem">
+         menu
+        </span>
+</button>
+</div>
+</nav>
+</header>
+        {{ templateContent | safe }}
+      </div>
+      <footer class="monolith-footer component" data-component-id="footer" style="margin-top: 4rem;">
+    <div class="footer-logo">
+     virusx69
+    </div>
+    <div class="footer-links">
+     <a class="footer-link" href="{{ '/' | shopUrl }}">
+      Home
+     </a>
+     <a class="footer-link" href="{{ '/#products' | shopUrl }}">
+      Products
+     </a>
+     <a class="footer-link" href="{{ '/feedback' | shopUrl }}">
+      Feedback
+     </a>
+     <a class="footer-link" href="{{ '/status' | shopUrl }}">
+      Status
+     </a>
+     <a class="footer-link" href="{{ '/blog' | shopUrl }}">
+      About Us
+     </a>
+    </div>
+    <div>
+     © 2025 virusx69. ALL RIGHTS RESERVED.
+    </div>
+   </footer>
+      {% render_snippet "customer-login-modal.njk" %}
+    </div>
+
+    <script>
+      window.shopId = {{ shop.id | json }};
+      window.apiBaseUrl = {{ '' | apiInternalUrl | json }};
+      window.currencyRatesUsd = {{ currency_rates_usd | json }};
+      window.defaultCurrency = {{ currency | json }};
+      window.shopCustomer = {{ shop_customer | json }};
+    </script>
+
+    <script src="{{ 'js.cookie.min.js' | assetUrl }}"></script>
+    <script src="{{ 'choices.min.js' | assetUrl }}"></script>
+    <script src="{{ 'script.js' | assetUrl }}"></script>
+    <script src="{{ 'bootstrap.bundle.min.js' | assetUrl }}"></script>
+    <script src="{{ 'cdn.min.js' | assetUrl }}"></script>
+    <script src="{{ 'jquery.min.js' | assetUrl }}"></script>
+    {% if altcha or altcha_shop_customer %}
+      <script type="module">
+        import altcha from 'https://cdn.jsdelivr.net/npm/altcha@1.2.0/+esm'
+      </script>
+    {% elif shop.recaptcha_key %}
+      <script src="https://www.google.com/recaptcha/api.js?render={{ shop.recaptcha_key }}"></script>
+    {% endif %}
+    <div class="ph-music" id="ph-music">
+   <button class="ph-music-toggle" id="ph-music-toggle" title="Toggle Music Player">
+    <i class="fa-solid fa-music">
+    </i>
+    <span class="ph-ring r1">
+    </span>
+    <span class="ph-ring r2">
+    </span>
+    <span class="ph-ring r3">
+    </span>
+   </button>
+   <div class="ph-track-info" id="ph-track-info">
+    <div class="ph-track-name" id="ph-track-name">
+     ♫ OneRepublic - Counting Stars
+    </div>
+    <div class="ph-track-controls">
+     <button class="ph-ctrl" id="ph-prev" title="Previous">
+      <i class="fa-solid fa-backward-step">
+      </i>
+     </button>
+     <button class="ph-ctrl ph-play-btn" id="ph-play" title="Play / Pause">
+      <i class="fa-solid fa-play" id="ph-play-icon">
+      </i>
+     </button>
+     <button class="ph-ctrl" id="ph-next" title="Next">
+      <i class="fa-solid fa-forward-step">
+      </i>
+     </button>
+     <input class="ph-vol" id="ph-vol" max="100" min="0" style="" title="Volume" type="range" value="40"/>
+     <i class="fa-solid fa-volume-high ph-vol-ico" id="ph-vol-ico">
+     </i>
+    </div>
+   </div>
+  </div>
+  <style>
+   .ph-music{
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 9990;
+}
+
+.ph-music-toggle{
+  position: relative;
+  width: 52px; height: 52px;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--bg-inv) 82%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--accent);
+  font-size: 20px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform .08s ease, box-shadow .08s ease, border-color .08s ease;
+  box-shadow: 0 4px 24px color-mix(in srgb, var(--bg-inv) 50%, transparent), 0 0 14px color-mix(in srgb, var(--accent) 15%, transparent);
+  z-index: 2;
+}
+.ph-music-toggle:hover{
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  box-shadow: 0 6px 32px color-mix(in srgb, var(--bg-inv) 60%, transparent), 0 0 24px color-mix(in srgb, var(--accent) 30%, transparent);
+  transform: scale(1.06);
+}
+
+.ph-ring{
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .06s ease-out, opacity .06s ease-out;
+}
+
+.ph-track-info{
+  position: absolute;
+  bottom: 62px;
+  right: 0;
+  min-width: 280px;
+  max-width: 340px;
+  padding: 14px 16px;
+  background: color-mix(in srgb, var(--bg-inv) 90%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid color-mix(in srgb, var(--accent) 15%, transparent);
+  border-radius: 14px;
+  box-shadow: 0 12px 40px color-mix(in srgb, var(--bg-inv) 50%, transparent), 0 0 16px color-mix(in srgb, var(--accent) 10%, transparent);
+  opacity: 0;
+  transform: translateY(8px) scale(.95);
+  pointer-events: none;
+  transition: opacity .22s ease, transform .22s cubic-bezier(.22,1,.36,1);
+}
+.ph-music.is-open .ph-track-info{
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.ph-track-name{
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--bg) 10%, transparent);
+}
+
+.ph-track-controls{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ph-ctrl{
+  width: 32px; height: 32px;
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  color: var(--accent);
+  font-size: 13px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background .15s ease, transform .15s ease;
+  flex-shrink: 0;
+}
+.ph-ctrl:hover{
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  transform: scale(1.1);
+}
+
+.ph-play-btn{
+  width: 36px; height: 36px;
+  font-size: 14px;
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+}
+.ph-play-btn:hover{ background: color-mix(in srgb, var(--accent) 30%, transparent); }
+
+.ph-vol{
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--bg) 10%, transparent);
+  outline: none;
+  cursor: pointer;
+  min-width: 50px;
+}
+.ph-vol::-webkit-slider-thumb{
+  -webkit-appearance: none;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg-inv);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--accent) 50%, transparent);
+  cursor: pointer;
+}
+.ph-vol::-moz-range-thumb{
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg-inv);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--accent) 50%, transparent);
+  cursor: pointer;
+}
+.ph-vol-ico{
+  font-size: 12px;
+  color: color-mix(in srgb, var(--accent) 50%, transparent);
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px){
+  .ph-music{ bottom: 12px; right: 12px; }
+  .ph-track-info{ min-width: 240px; right: 0; }
+}
+@media (prefers-reduced-motion: reduce){
+  .ph-ring{ display: none; }
+  .ph-music.is-playing.no-viz .ph-music-toggle{ animation: none; }
+}
+  </style>
+  <script>
+   (function(){
+  var wrap      = document.getElementById('ph-music');
+  var btn       = document.getElementById('ph-music-toggle');
+  var playBtn   = document.getElementById('ph-play');
+  var playIcon  = document.getElementById('ph-play-icon');
+  var trackName = document.getElementById('ph-track-name');
+  var volSlider = document.getElementById('ph-vol');
+  var volIcon   = document.getElementById('ph-vol-ico');
+  var prevBtn   = document.getElementById('ph-prev');
+  var nextBtn   = document.getElementById('ph-next');
+  var rings     = wrap ? wrap.querySelectorAll('.ph-ring') : [];
+  if (!wrap || !btn) return;
+
+  var BASE = 'https://wooden-aqua-9okolkzysz-q8gvvopl98.edgeone.app/';
+  var tracks = [
+    'Glass Animals - Heat Waves (Official Video).mp3',
+    'ElyOtto - SugarCrash (Official Video).mp3',
+    'twenty one pilots Heathens (from Suicide Squad The Album) OFFICIAL VIDEO.mp3',
+    'The Neighbourhood - Sweater Weather (Official Video).mp3',
+    'Chase Atlantic - Moonlight (Lyrics).mp3',
+    'ZAYN - Dusk Till Dawn (Official Video) ft. Sia.mp3',
+    'Maroon 5 - Payphone ft. Wiz Khalifa (Explicit) (Official Music Video).mp3',
+    '5 Seconds of Summer - Youngblood (Official Video).mp3',
+    'Eminem - Love The Way You Lie ft. Rihanna.mp3',
+    'Maroon 5 - One More Night (Official Music Video).mp3',
+    'G-Eazy Halsey - Him I (Official Video).mp3',
+    'OneRepublic - Counting Stars.mp3',
+    'twenty one pilots - Ride (Official Video).mp3',
+    'Afusic - Pal Pal with Talwiinder (Official Visualiser) Prod. AliSoomroMusic.mp3',
+    'One Direction - Midnight Memories.mp3',
+    'One Direction - One Thing.mp3',
+    'Maroon 5 - Memories (Official Video).mp3'
+  ];
+
+  var currentIdx = Math.floor(Math.random() * tracks.length);
+  var isPlaying = false;
+  var hasViz = false;
+  var audio = new Audio();
+  audio.crossOrigin = 'anonymous';
+  audio.volume = 0.4;
+
+  var audioCtx, analyser, dataArray, source;
+
+  function setupAnalyser(){
+    if (audioCtx) return;
+    try {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 256;
+      analyser.smoothingTimeConstant = 0.65;
+      dataArray = new Uint8Array(analyser.frequencyBinCount);
+      source = audioCtx.createMediaElementSource(audio);
+      source.connect(analyser);
+      analyser.connect(audioCtx.destination);
+      hasViz = true;
+    } catch(e){
+      hasViz = false;
+    }
+  }
+
+  function cleanName(f){
+    return f.replace('.mp3','')
+      .replace(/\(Official.*?\)/gi,'').replace(/\(Lyrics\)/gi,'')
+      .replace(/\(Explicit\)/gi,'').replace(/OFFICIAL VIDEO/gi,'')
+      .replace(/Official Video/gi,'').replace(/Official Music Video/gi,'')
+      .replace(/Official Visualiser/gi,'').replace(/Prod\..*$/i,'')
+      .replace(/\s+/g,' ').trim();
+  }
+
+  function loadTrack(idx){
+    currentIdx = idx;
+    audio.src = BASE + encodeURIComponent(tracks[idx]);
+    if (trackName) trackName.textContent = '\u266B ' + cleanName(tracks[idx]);
+  }
+
+  /* Simple direct play — no CORS reassignment to keep mobile gesture chain */
+  function simplePlay(){
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    audio.play().then(function(){
+      isPlaying = true;
+      playIcon.className = 'fa-solid fa-pause';
+      wrap.classList.add('is-playing');
+      /* Try to set up analyser after successful play */
+      if (!hasViz && !audioCtx) {
+        try { setupAnalyser(); } catch(e){}
+      }
+      if (hasViz) tick();
+    }).catch(function(e){ console.log('Play failed:', e); });
+  }
+
+  /* Full play — crossOrigin already set at creation */
+  function startPlay(){
+    audio.src = BASE + encodeURIComponent(tracks[currentIdx]);
+
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+
+    audio.play().then(function(){
+      isPlaying = true;
+      playIcon.className = 'fa-solid fa-pause';
+      wrap.classList.add('is-playing');
+      setupAnalyser();
+      if (hasViz) tick();
+    }).catch(function(e){ console.log('Play failed:', e); });
+  }
+
+  function pause(){
+    audio.pause();
+    isPlaying = false;
+    playIcon.className = 'fa-solid fa-play';
+    wrap.classList.remove('is-playing');
+    resetRings();
+  }
+
+  /* Beat-reactive loop */
+  var rafId;
+  function tick(){
+    if (!isPlaying || !hasViz || !analyser) return;
+    analyser.getByteFrequencyData(dataArray);
+
+    var bass = 0;
+    for (var i = 0; i < 7; i++) bass += dataArray[i];
+    bass = bass / 7 / 255;
+
+    var mid = 0;
+    for (var i = 7; i < 21; i++) mid += dataArray[i];
+    mid = mid / 14 / 255;
+
+    var s = 1 + bass * 0.25;
+    btn.style.transform = 'scale(' + s + ')';
+    var g = 10 + bass * 30;
+    btn.style.boxShadow = '0 4px 24px color-mix(in srgb, var(--bg-inv) 50%, transparent), 0 0 ' + g + 'px color-mix(in srgb, var(--accent) ' + ((0.15 + bass * 0.5)*100) + '%, transparent)';
+    btn.style.borderColor = 'color-mix(in srgb, var(--accent) ' + ((0.3 + bass * 0.5)*100) + '%, transparent)';
+
+    for (var j = 0; j < rings.length; j++){
+      var energy = j === 0 ? bass : j === 1 ? (bass + mid) / 2 : mid;
+      var rs = 1 + energy * (0.8 + j * 0.4);
+      rings[j].style.transform = 'scale(' + rs + ')';
+      rings[j].style.opacity = energy * 0.6;
+      rings[j].style.borderColor = 'color-mix(in srgb, var(--accent) ' + ((0.2 + energy * 0.5)*100) + '%, transparent)';
+    }
+
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function resetRings(){
+    btn.style.transform = '';
+    btn.style.boxShadow = '';
+    btn.style.borderColor = '';
+    for (var j = 0; j < rings.length; j++){
+      rings[j].style.transform = '';
+      rings[j].style.opacity = '0';
+    }
+    if (rafId) cancelAnimationFrame(rafId);
+  }
+
+  /* Toggle panel */
+  btn.addEventListener('click', function(e){
+    e.stopPropagation();
+    wrap.classList.toggle('is-open');
+  });
+
+  /* Play / Pause */
+  playBtn.addEventListener('click', function(){
+    if (isPlaying){
+      pause();
+    } else {
+      startPlay();
+    }
+  });
+
+  prevBtn.addEventListener('click', function(){
+    currentIdx = (currentIdx - 1 + tracks.length) % tracks.length;
+    loadTrack(currentIdx);
+    startPlay();
+  });
+  nextBtn.addEventListener('click', function(){
+    currentIdx = (currentIdx + 1) % tracks.length;
+    loadTrack(currentIdx);
+    startPlay();
+  });
+
+  audio.addEventListener('ended', function(){
+    currentIdx = (currentIdx + 1) % tracks.length;
+    loadTrack(currentIdx);
+    simplePlay();
+  });
+
+  volSlider.addEventListener('input', function(){
+    var v = volSlider.value / 100;
+    audio.volume = v;
+    volIcon.className = 'fa-solid ph-vol-ico ' + (
+      v === 0 ? 'fa-volume-xmark' : v < 0.4 ? 'fa-volume-low' : 'fa-volume-high'
+    );
+  });
+
+  document.addEventListener('click', function(e){
+    if (!wrap.contains(e.target)) wrap.classList.remove('is-open');
+  });
+
+  loadTrack(currentIdx);
+
+  /* Auto-play on first click/tap anywhere — uses simplePlay to keep gesture chain */
+  var autoStarted = false;
+  function autoStart(){
+    if (autoStarted || isPlaying) return;
+    autoStarted = true;
+    simplePlay();
+    document.removeEventListener('click', autoStart, true);
+    document.removeEventListener('touchstart', autoStart, true);
+    document.removeEventListener('touchend', autoStart, true);
+  }
+  document.addEventListener('click', autoStart, true);
+  document.addEventListener('touchstart', autoStart, {capture: true, passive: true});
+  document.addEventListener('touchend', autoStart, {capture: true, passive: true});
+})();
+  </script>
+    {% render_snippet "script-integrations.njk" %}
+  </body>
+</html>

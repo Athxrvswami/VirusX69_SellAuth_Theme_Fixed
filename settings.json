@@ -1,0 +1,730 @@
+{
+  "templates": {
+    "shop": {
+      "layout": "master",
+      "components": {
+        "hero": {
+          "type": "hero",
+          "properties": {
+            "title": "Super <span class=\"hero-color\">Cheats II</span>",
+            "subtitle": "Buy access to the best cheats for any game",
+            "cta": "#products",
+            "cta_text": "Products",
+            "show_searchbar": true,
+            "show_feedback_rating": true,
+            "show_products_sold": true,
+            "show_total_customers": true,
+            "alignment": "center",
+            "height": "medium",
+            "background_image": null,
+            "side_image": null,
+            "badge_text": "\ud83d\ude80 Premium Digital Products",
+            "cta_text_2": "Discord",
+            "cta_2": "https://discord.gg/Q",
+            "show_support": true
+          }
+        },
+        "products": {
+          "type": "products",
+          "properties": {
+            "title": "Shop",
+            "subtitle": "See what exclusive products we have in store.",
+            "badge_text": "Promo 30% off! \ud83d\udcb0"
+          }
+        },
+        "feedbacks": {
+          "type": "feedbacks",
+          "properties": {
+            "title": "Reviews",
+            "subtitle": null,
+            "amount": 4
+          }
+        },
+        "socials": {
+          "type": "socials",
+          "properties": {
+            "title": "Follow our Socials",
+            "subtitle": null
+          }
+        },
+        "payment-method-1751467499506": {
+          "type": "payment-method",
+          "properties": {
+            "title": "Payment Methods",
+            "subtitle": "choose whatever you think is best for you",
+            "show_bitcoin": true,
+            "show_litecoin": true,
+            "show_stripe": true,
+            "show_paypal": true
+          }
+        },
+        "faq-1751652035852": {
+          "type": "faq",
+          "properties": {
+            "title": "FAQ",
+            "subtitle": "Get the information you need without the wait",
+            "items": [
+              {
+                "question": "What is this?",
+                "answer": "This is a theme template from Example."
+              },
+              {
+                "question": "This is theme 2?",
+                "answer": "Yeah, this site is for see theme 2."
+              },
+              {
+                "question": "Is this theme customizable and optimized?",
+                "answer": "Yes!!"
+              },
+              {
+                "question": "New Question",
+                "answer": "New Answer"
+              },
+              {
+                "question": "New Question",
+                "answer": "New Answer"
+              },
+              {
+                "question": "New Question",
+                "answer": "New Answer"
+              }
+            ],
+            "background": "primary"
+          }
+        },
+        "socials-1763781144733": {
+          "type": "socials",
+          "properties": {
+            "title": "Follow our Socials",
+            "subtitle": null,
+            "image": 648455
+          }
+        },
+        "text-image-block-1763830750992": {
+          "type": "text-image-block",
+          "properties": {
+            "title": "CSGO Hacks",
+            "subtitle": "Undetected CSGO Cheats with Aimbot",
+            "text": null,
+            "image": 675094,
+            "cta": null,
+            "cta_text": null,
+            "alignment": "left",
+            "background": "primary",
+            "aspect_ratio": "16:9",
+            "image_position": "left",
+            "background_color": "#549bf74d",
+            "border_color": "#559bf7",
+            "features": [
+              {
+                "icon": "\u2714\ufe0f",
+                "text": "Feature"
+              },
+              {
+                "icon": "\u2714\ufe0f",
+                "text": "Feature"
+              },
+              {
+                "icon": "\u2714\ufe0f",
+                "text": "Feature"
+              },
+              {
+                "icon": "\u2714\ufe0f",
+                "text": "Feature"
+              }
+            ],
+            "badge_text": "\ud83d\udc80 Cheat Features\u200b\u200b Aimbot"
+          }
+        },
+        "tittle-1763870143574": {
+          "type": "tittle",
+          "properties": {
+            "text": "TEXT&GAME"
+          }
+        },
+        "plants-1763930769659": {
+          "type": "plants",
+          "properties": {
+            "silver_visible": true,
+            "silver_title": "Silver Plan",
+            "silver_features": [
+              {
+                "type": "+",
+                "text": "Access to core features"
+              },
+              {
+                "type": "+",
+                "text": "Standard performance"
+              },
+              {
+                "type": "-",
+                "text": "Priority support"
+              }
+            ],
+            "silver_price": "$50 / month",
+            "silver_button_text": "Buy Now",
+            "silver_button_link": "#",
+            "silver_background": 647396,
+            "silver_border_color": "#9599a2",
+            "silver_icon": "https://i.ibb.co/Wp0QMZHW/silver.webp",
+            "gold_visible": true,
+            "gold_title": "Gold Plan",
+            "gold_features": [
+              {
+                "type": "+",
+                "text": "Everything in Silver"
+              },
+              {
+                "type": "+",
+                "text": "Better performance"
+              },
+              {
+                "type": "-",
+                "text": "VIP support"
+              }
+            ],
+            "gold_price": "$80 / month",
+            "gold_button_text": "Buy Now",
+            "gold_button_link": "#",
+            "gold_background": 647436,
+            "gold_border_color": "#facc15",
+            "gold_icon": "https://i.ibb.co/whJGgVCK/gold.webp",
+            "diamond_visible": true,
+            "diamond_title": "Diamond Plan",
+            "diamond_features": [
+              {
+                "type": "+",
+                "text": "Everything in Gold"
+              },
+              {
+                "type": "+",
+                "text": "Ultra performance"
+              },
+              {
+                "type": "+",
+                "text": "Premium VIP Support"
+              }
+            ],
+            "diamond_price": "$120 / month",
+            "diamond_button_text": "Buy Now",
+            "diamond_button_link": "#",
+            "diamond_background": 647433,
+            "diamond_border_color": "#06b6d4",
+            "diamond_icon": "https://i.ibb.co/VpmvvmfM/diamond.webp",
+            "title": "Plants",
+            "subtitle": "See what exclusive products we have in store.",
+            "badge_text": "\u2728Plants"
+          }
+        },
+        "join-1763931617091": {
+          "type": "join",
+          "properties": {
+            "title": "Contact our support team",
+            "text": "Need help or have questions? Our support team is active and ready to assist you.",
+            "button_text": "Join Discord",
+            "button_icon": "fab fa-discord",
+            "button_link": "#"
+          }
+        },
+        "before-after-1763958018622": {
+          "type": "before-after",
+          "properties": {
+            "before_image": 666907,
+            "after_image": 666906,
+            "label_before": "BEFORE",
+            "label_after": "AFTER",
+            "title": "Before & After",
+            "subtitle": "test",
+            "badge_text": "\ud83c\udf13Before&After"
+          }
+        },
+        "reviews-1764037306860": {
+          "type": "reviews",
+          "properties": {
+            "heading": "What people say about Your Brand",
+            "subheading": "Join our community",
+            "rows": [
+              {
+                "direction": "left",
+                "reviews": [
+                  {
+                    "name": "Liam Smith",
+                    "role": "Customer",
+                    "text": "Works really well!",
+                    "rating": 5,
+                    "avatar": null
+                  },
+                  {
+                    "name": "Olivia Brown",
+                    "role": "Customer",
+                    "text": "Pretty good, no issues",
+                    "rating": 4,
+                    "avatar": null
+                  },
+                  {
+                    "name": "Ethan Davis",
+                    "role": "Customer",
+                    "text": "Does what I expected",
+                    "rating": 4,
+                    "avatar": null
+                  },
+                  {
+                    "name": "Sophia Wilson",
+                    "role": "Customer",
+                    "text": "Nice and simple to use",
+                    "rating": 5,
+                    "avatar": null
+                  },
+                  {
+                    "name": "Mason Taylor",
+                    "role": "Customer",
+                    "text": "Actually works fine",
+                    "rating": 4,
+                    "avatar": null
+                  },
+                  {
+                    "name": "Ava Moore",
+                    "role": "Customer",
+                    "text": "Pretty smooth, no complaints",
+                    "rating": 5,
+                    "avatar": null
+                  },
+                  {
+                    "name": "Noah Anderson",
+                    "role": "Customer",
+                    "text": "Good stuff, runs well",
+                    "rating": 4,
+                    "avatar": null
+                  },
+                  {
+                    "name": "Isabella Thomas",
+                    "role": "Customer",
+                    "text": "Really decent, happy with it",
+                    "rating": 5,
+                    "avatar": null
+                  },
+                  {
+                    "name": "Lucas Jackson",
+                    "role": "Customer",
+                    "text": "Works as expected",
+                    "rating": 4,
+                    "avatar": null
+                  },
+                  {
+                    "name": "Mia White",
+                    "role": "Customer",
+                    "text": "Nice and reliable",
+                    "rating": 5,
+                    "avatar": null
+                  }
+                ]
+              },
+              {
+                "direction": "right",
+                "reviews": [
+                  {
+                    "name": "James Harris",
+                    "role": "Customer",
+                    "text": "Pretty good overall",
+                    "rating": 5,
+                    "avatar": null
+                  },
+                  {
+                    "name": "Charlotte Martin",
+                    "role": "Customer",
+                    "text": "Works fine for me",
+                    "rating": 4,
+                    "avatar": null
+                  },
+                  {
+                    "name": "Benjamin Thompson",
+                    "role": "Customer",
+                    "text": "Does its job well",
+                    "rating": 5,
+                    "avatar": null
+                  },
+                  {
+                    "name": "Amelia Garcia",
+                    "role": "Customer",
+                    "text": "Not bad, runs smoothly",
+                    "rating": 4,
+                    "avatar": null
+                  },
+                  {
+                    "name": "Alexander Martinez",
+                    "role": "Customer",
+                    "text": "Happy with it, solid",
+                    "rating": 5,
+                    "avatar": null
+                  },
+                  {
+                    "name": "Harper Robinson",
+                    "role": "Customer",
+                    "text": "Pretty solid, works",
+                    "rating": 4,
+                    "avatar": null
+                  },
+                  {
+                    "name": "William Clark",
+                    "role": "Customer",
+                    "text": "Good, nothing to complain",
+                    "rating": 5,
+                    "avatar": null
+                  },
+                  {
+                    "name": "Evelyn Lewis",
+                    "role": "Customer",
+                    "text": "Does what it should",
+                    "rating": 4,
+                    "avatar": null
+                  },
+                  {
+                    "name": "Daniel Walker",
+                    "role": "Customer",
+                    "text": "Smooth and decent",
+                    "rating": 5,
+                    "avatar": null
+                  },
+                  {
+                    "name": "Scarlett Hall",
+                    "role": "Customer",
+                    "text": "Works well, satisfied",
+                    "rating": 4,
+                    "avatar": null
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "features-1764171571991": {
+          "type": "features",
+          "properties": {
+            "title": "Features",
+            "subtitle": "Rank up fast with deadly CS2 cheats. Dominate with free hacks for CS2, featuring essential tools like Aimbot and Wallhacks.",
+            "items_per_row": 3,
+            "features": [
+              {
+                "title": "Feature 1",
+                "description": "This is a feature.",
+                "icon": "fas fa-fire"
+              },
+              {
+                "title": "New Feature",
+                "description": "This is a feature.",
+                "icon": "fas fa-fire"
+              },
+              {
+                "title": "New Feature",
+                "description": "This is a feature.",
+                "icon": "fas fa-fire"
+              },
+              {
+                "title": "New Feature",
+                "description": "This is a feature.",
+                "icon": "fas fa-fire"
+              }
+            ],
+            "badge_text": "\u2728Features"
+          }
+        },
+        "scroll-to-top-1764348066275": {
+          "type": "scroll-to-top",
+          "properties": {
+            "show": true,
+            "color": "#ff00ff",
+            "icon": "fas fa-circle-arrow-up"
+          }
+        },
+        "3d-models-1764360333259": {
+          "type": "3d-models",
+          "properties": {
+            "title": "3D Model Showcase",
+            "subtitle": "Check out this interactive 3D model",
+            "text": "This is a 3D model viewer block. You can describe the model here.",
+            "model_src": "https://corsproxy.io/?https://gitlab.com/niece7/3d/-/raw/main/tec-9_flame.glb",
+            "cta": null,
+            "cta_text": null,
+            "alignment": "left",
+            "background": "primary",
+            "aspect_ratio": "16:9"
+          }
+        }
+      },
+      "components_order": [
+        "hero",
+        "tittle-1763870143574",
+        "text-image-block-1763830750992",
+        "3d-models-1764360333259",
+        "plants-1763930769659",
+        "features-1764171571991",
+        "products",
+        "before-after-1763958018622",
+        "faq-1751652035852",
+        "socials-1763781144733",
+        "payment-method-1751467499506",
+        "join-1763931617091",
+        "reviews-1764037306860",
+        "scroll-to-top-1764348066275"
+      ]
+    },
+    "cart": {
+      "layout": "master",
+      "components": {
+        "cart-page": {
+          "type": "cart-page",
+          "properties": []
+        }
+      },
+      "components_order": [
+        "cart-page"
+      ]
+    },
+    "products": {
+      "layout": "master",
+      "components": {
+        "products-page": {
+          "type": "products-page",
+          "properties": {
+            "default_title": "Our Products",
+            "category_title": "{{ category.name }} Products"
+          }
+        }
+      },
+      "components_order": [
+        "products-page"
+      ]
+    },
+    "product": {
+      "layout": "master",
+      "components": {
+        "product-page": {
+          "type": "product-page",
+          "properties": {
+            "hide_add_to_cart": false,
+            "hide_buy_now": false
+          }
+        }
+      },
+      "components_order": [
+        "product-page"
+      ]
+    },
+    "feedback": {
+      "layout": "master",
+      "components": {
+        "feedback-page": {
+          "type": "feedback-page",
+          "properties": []
+        }
+      },
+      "components_order": [
+        "feedback-page"
+      ]
+    },
+    "status": {
+      "layout": "master",
+      "components": {
+        "status-page": {
+          "type": "status-page",
+          "properties": []
+        }
+      },
+      "components_order": [
+        "status-page"
+      ]
+    },
+    "faq": {
+      "layout": "master",
+      "components": [],
+      "components_order": []
+    },
+    "terms": {
+      "layout": "master",
+      "components": {
+        "terms-page": {
+          "type": "terms-page",
+          "properties": []
+        }
+      },
+      "components_order": [
+        "terms-page"
+      ]
+    },
+    "privacy-policy": {
+      "layout": "master",
+      "components": {
+        "privacy-policy-page": {
+          "type": "privacy-policy-page",
+          "properties": []
+        }
+      },
+      "components_order": [
+        "privacy-policy-page"
+      ]
+    },
+    "refund-policy": {
+      "layout": "master",
+      "components": {
+        "refund-policy-page": {
+          "type": "refund-policy-page",
+          "properties": []
+        }
+      },
+      "components_order": [
+        "refund-policy-page"
+      ]
+    },
+    "blog": {
+      "layout": "master",
+      "components": {
+        "blog-posts": {
+          "type": "blog-posts",
+          "properties": {
+            "title": "Our Blog"
+          }
+        }
+      },
+      "components_order": [
+        "blog-posts"
+      ]
+    },
+    "blog-post": {
+      "layout": "master",
+      "components": {
+        "blog-post": {
+          "type": "blog-post-page",
+          "properties": []
+        }
+      },
+      "components_order": [
+        "blog-post-page"
+      ]
+    },
+    "customer-dashboard": {
+      "layout": "master",
+      "components": [],
+      "components_order": []
+    },
+    "customer-invoices": {
+      "layout": "master",
+      "components": [],
+      "components_order": []
+    },
+    "customer-tickets": {
+      "layout": "master",
+      "components": [],
+      "components_order": []
+    },
+    "customer-ticket": {
+      "layout": "master",
+      "components": [],
+      "components_order": []
+    },
+    "customer-balance": {
+      "layout": "master",
+      "components": [],
+      "components_order": []
+    },
+    "customer-affiliate": {
+      "layout": "master",
+      "components": [],
+      "components_order": []
+    },
+    "maintenance": {
+      "layout": "master",
+      "components": [],
+      "components_order": []
+    }
+  },
+  "global": {
+    "properties": {
+      "theme_color": "#00d4ff",
+      "primary_background_color": "#0a0c10",
+      "secondary_background_color": "#0d1117",
+      "primary_border_color": "#00d4ff1a",
+      "font": "Space Grotesk",
+      "snow": false,
+      "snow_color": "#3980ae"
+    },
+    "components": {
+      "announcement": {
+        "text": "\u231b What Are You Waiting For? Upgrade Now!",
+        "link": null,
+        "link_text": null
+      },
+      "navbar": {
+        "show_shop_name": false,
+        "show_logo": true,
+        "left_links": [
+          {
+            "text": "Home",
+            "link": "/",
+            "icon": "fas fa-home",
+            "new_tab": false,
+            "shape": "regular"
+          },
+          {
+            "text": "Products",
+            "link": "/#products",
+            "icon": "fas fa-box-open",
+            "new_tab": false,
+            "shape": "regular"
+          },
+          {
+            "text": "Status",
+            "link": "/status",
+            "icon": "fas fa-bars-progress",
+            "new_tab": false,
+            "shape": "regular"
+          },
+          {
+            "text": "Feedback",
+            "link": "/feedback",
+            "icon": "far fa-star-half-stroke",
+            "new_tab": false,
+            "shape": "regular"
+          }
+        ],
+        "right_links": [],
+        "hide_currency_selector": true,
+        "hide_customer_dashboard": false,
+        "hide_cart": false
+      },
+      "footer": {
+        "show_shop_name": true,
+        "show_logo": true,
+        "show_socials": true,
+        "links": [
+          {
+            "text": "Home",
+            "link": "/"
+          },
+          {
+            "text": "Products",
+            "link": "/#products"
+          },
+          {
+            "text": "Feedback",
+            "link": "/feedback"
+          },
+          {
+            "text": "Status",
+            "link": "/status",
+            "shape": "regular"
+          },
+          {
+            "text": "Terms of Service",
+            "link": "/terms"
+          },
+          {
+            "text": "Refund",
+            "link": "/refund-policy",
+            "new_tab": false
+          }
+        ],
+        "copyright_text": "\u00a9 2025 virusx69. ALL RIGHTS RESERVED."
+      }
+    }
+  }
+}

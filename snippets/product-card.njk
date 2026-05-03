@@ -1,0 +1,298 @@
+<div class="col-12 col-md-6 col-lg-4 mb-4">
+  <a
+    class="product-card text-decoration-none"
+    href="{{ 'javascript:void(0);' if product.type == 'group' else ( ('/product/' + product.path) | shopUrl ) }}"
+    data-bs-toggle="{{ 'modal' if product.type == 'group' else '' }}"
+    data-bs-target="{{ '#group-modal-' ~ product.id if product.type == 'group' else '' }}"
+  >
+    <!-- Image section -->
+    <div class="product-image">
+      {% if product.image_urls|length > 0 %}
+        <img src="{{ product.image_urls[0] }}" loading="lazy" alt="{{ product.name }}" />
+      {% elif product.image_url %}
+        <img src="{{ product.image_url }}" loading="lazy" alt="{{ product.name }}" />
+      {% else %}
+        <div class="image-placeholder">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 256 256">
+            <path fill="currentColor" d="m222.72 67.91l-88-48.18a13.9 13.9 0 0 0-13.44 0l-88 48.18A14 14 0 0 0 26 80.18v95.64a14 14 0 0 0 7.28 12.27l88 48.18a13.92 13.92 0 0 0 13.44 0l88-48.18a14 14 0 0 0 7.28-12.27V80.18a14 14 0 0 0-7.28-12.27ZM127 30.25a2 2 0 0 1 1.92 0L212.51 76l-33.94 18.57l-84.52-46.26ZM122 223l-83-45.43a2 2 0 0 1-1-1.75V86.66l84 46ZM43.49 76l38.07-20.85l84.51 46.26L128 122.24ZM218 175.82a2 2 0 0 1-1 1.75L134 223v-90.36l36-19.71V152a6 6 0 0 0 12 0v-45.63l36-19.71Z"/>
+          </svg>
+        </div>
+      {% endif %}
+
+      <!-- Badges -->
+      {% if product.product_badges.card|length > 0 %}
+        <div class="stock">
+          {% for productBadge in product.product_badges.card %}
+            <span class="stock-in" style="--badge-color: {{ productBadge.color }}">
+              {% if productBadge.icon %}<i class="{{ productBadge.icon }}"></i>{% endif %}
+              {{ productBadge.label }}
+            </span>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <!-- Stock status -->
+      <div class="stock" style="display:none;">
+        {% if product.stock === 0 %}
+          <span class="stock-out">● Unavailable</span>
+        {% else %}
+          <span class="stock-in">● Available</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="product-content">
+      <h3 class="title">{{ product.name }}</h3>
+      
+      <div class="pricing">
+        {% if product.min_price != product.max_price %}
+          <span class="price" x-text="appCurrency.format({{ product.min_price }}, '{{ product.currency }}')">
+            {{ formatPrice(product.min_price, product.currency) }}
+          </span>
+          <span class="price-to">to</span>
+          <span class="price" x-text="appCurrency.format({{ product.max_price }}, '{{ product.currency }}')">
+            {{ formatPrice(product.max_price, product.currency) }}
+          </span>
+        {% elif product.min_price %}
+          <span class="price" x-text="appCurrency.format({{ product.min_price }}, '{{ product.currency }}')">
+            {{ formatPrice(product.min_price, product.currency) }}
+          </span>
+        {% else %}
+          <span class="price-request">Price on request</span>
+        {% endif %}
+
+        {% if product.min_price_slash %}
+          <span class="price-old" x-text="appCurrency.format({{ product.min_price_slash }}, '{{ product.currency }}')">
+            {{ formatPrice(product.min_price_slash, product.currency) }}
+          </span>
+        {% endif %}
+      </div>
+
+      <!-- CTA -->
+      <div class="cta">
+        <span>Buy Now</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M7 17L17 7M7 7h10v10"/>
+        </svg>
+      </div>
+    </div>
+  </a>
+</div>
+
+<style>
+.product-card {
+  display: block;
+  height: 100%;
+  background: rgb(255 0 255 / 20%);
+  border: 1px solid rgb(255 0 255 / 20%);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  will-change: transform;
+}
+
+.product-card:hover {
+  transform: translateY(0px) !important;
+}
+
+/* Image */
+.product-image {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.05);
+}
+
+.image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(255 0 255 / 10%);
+  color: rgb(255 0 255);
+}
+
+/* Badges */
+.badges {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.badge {
+  background: rgba(0, 0, 0, 0.7);
+  color: var(--badge-color, #A44EF5);
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+}
+
+.stock-in, .stock-out {
+  background: rgba(0, 0, 0, 0.7);
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+}
+
+.stock-in {
+  color: var(--badge-color, #A44EF5)
+}
+
+/* Content */
+.product-content {
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 12px 0;
+  line-height: 1.3;
+}
+
+/* Pricing */
+.pricing {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.price {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: rgb(255 0 255);
+}
+
+.price-to {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.price-request {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-style: italic;
+}
+
+.price-old {
+  text-decoration: line-through;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.9rem;
+}
+
+/* CTA */
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: rgb(255 0 255 / 10%);
+  border: 1px solid rgb(255 0 255 / 20%);
+  border-radius: 12px;
+  color: rgb(255 0 255);
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgb(209 215 227 / 15%), transparent);
+  transition: left 0.6s ease;
+}
+
+.product-card:hover .cta::before {
+  left: 100%;
+}
+
+.product-card:hover .cta {
+  background: rgb(255 0 255 / 25%);
+  border-color: rgb(255 0 255 / 30%);
+}
+
+.cta svg {
+  transition: transform 0.2s ease;
+}
+
+.product-card:hover .cta svg {
+  transform: translate(2px, -2px);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .product-image {
+    height: 180px;
+  }
+  
+  .product-content {
+    padding: 16px;
+  }
+  
+  .title {
+    font-size: 1.1rem;
+  }
+  
+  .price {
+    font-size: 1.2rem;
+  }
+}
+
+.section-title {
+  width: 100% !important;
+  display: flex !important;
+  justify-content: center !important;
+  margin-bottom: 10px !important;
+}
+
+.section-title h2 {
+  color: #FFFFFF !important;
+  font-size: 36px !important;
+  font-weight: 700 !important;
+  margin-bottom: 10px !important;
+  text-align: center !important;
+  width: 100% !important;
+}
+
+.section-subtitle {
+  text-align: center !important;
+  
+}
+
+.section-subtitle p {
+  color: rgba(255,255,255,0.8) !important;
+  font-size: 14px !important;
+  line-height: 1 !important;
+  text-align: center !important;
+  max-width: 800px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+</style>

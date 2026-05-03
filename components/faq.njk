@@ -1,0 +1,226 @@
+<section id="faq" class="faq component" data-component-id="{{ componentId }}">
+  <div class="container">
+    <div class="header-block">
+      {% if properties.title %}
+      <div class="section-title">
+        <h2>{{ properties.title | renderString }}</h2>
+      </div>
+      {% endif %}
+
+      {% if properties.subtitle %}
+      <div class="section-subtitle">
+        <p>{{ properties.subtitle | renderString }}</p>
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="layout">
+
+      <div class="faq-wrapper">
+        <div class="accordion" id="faq-accordion">
+
+          {% for item in properties.items %}
+          {% set faqId = componentId ~ '-' ~ loop.index %}
+
+          <div class="faq-item">
+            <button class="faq-toggle" data-bs-toggle="collapse" data-bs-target="#collapse-{{ faqId }}">
+              <div class="left">
+                <span class="dot"></span>
+                <span class="q-text">{{ item.question | renderString }}</span>
+              </div>
+              <div class="arrow">
+                <svg width="12" height="7" viewBox="0 0 12 7" fill="none">
+                  <path d="M1 1L6 6L11 1" stroke="rgb(255 0 255)" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </div>
+            </button>
+
+            <div id="collapse-{{ faqId }}" class="collapse">
+              <div class="faq-body">
+                {{ item.answer | renderString }}
+              </div>
+            </div>
+
+          </div>
+          {% endfor %}
+
+        </div>
+      </div>
+
+      <div class="info-card-wrapper">
+        <div class="info-card">
+          <div class="glow-inner"></div>
+          <img class="cheese-drip"
+            src="https://i.ibb.co/N23C90vx/purple-p.webp" alt="cheese">
+
+          <h3>Need Help?</h3>
+          <p>Get in touch with our team!</p>
+          <p>Average Response Time: 5 min</p>
+
+          <a href="https://discord.gg/" target="_blank" class="join-btn">Join Server</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+.faq.component {
+  padding-top: 60px;
+  padding-bottom: 80px;
+  margin: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header-block {
+  max-width: 800px;
+  margin: 0 auto 30px auto;
+  text-align: center;
+}
+
+.section-title h2 {
+  margin: 0;
+}
+
+.section-subtitle p {
+  color: white;
+  opacity: 0.85;
+  font-size: 1.1rem;
+}
+
+.layout {
+  display: flex;
+  gap: 40px;
+  align-items: stretch;
+}
+
+.faq-wrapper {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+
+.faq-item {
+  background: #000;
+  border-radius: 20px;
+  border: 1px solid rgb(255 0 255 / 31%);
+  overflow: hidden;
+}
+
+.faq-toggle {
+  width: 100%;
+  background: rgb(255 0 255 / 30%);
+  border: none;
+  color: #fff;
+  padding: 16px 20px;
+  font-size: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.faq-toggle .left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  background: rgb(255 0 255);
+  border-radius: 50%;
+}
+
+.q-text {
+  font-weight: 500;
+}
+
+.faq-body {
+  padding: 16px 20px;
+  color: white;
+  opacity: .9;
+  line-height: 1.5;
+  background: rgb(255 0 255 / 20%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.info-card-wrapper {
+  flex: 1;
+  display: flex;
+}
+
+.info-card {
+  flex: 1;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgb(255 0 255);
+  border-radius: 20px;
+  padding: 40px 24px;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  color: white;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.cheese-drip {
+  position: absolute;
+  top: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: auto;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.info-card h3 {
+  margin-top: 20px;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.join-btn {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 10px 22px;
+  border-radius: 50px;
+  background: rgb(255 0 255);
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  z-index: 1;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .info-card {
+    height: auto;
+  }
+}
+</style>

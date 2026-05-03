@@ -1,0 +1,10 @@
+/* ============================================================
+   MONOLITH V3 — CUSTOM OVERRIDES
+   ============================================================ */
+
+/* ── GLOBAL BRUTALISM: SHARP CORNERS (0px) ────────────────── */
+* {
+    border-radius: 0 !important;
+}
+
+/* 🧪 Experimental tweaks below. Delete if causing issues. 🧪 */

@@ -1,0 +1,127 @@
+<section class="social-proof component" data-component-id="reviews">
+  <div class="container mx-auto px-4">
+    {% if properties.heading %}
+      <h2>{{ properties.heading | renderString }}</h2>
+    {% endif %}
+    {% if properties.subheading %}
+      <p class="lead">{{ properties.subheading | renderString }}</p>
+    {% endif %}
+    <div class="flex flex-col gap-4">
+      {% for row in properties.rows %}
+        <div class="scroll-container scroll-{{ row.direction }}">
+          <div class="scroll-content">
+            {% for review in row.reviews %}
+              <div class="review-card">
+                <div class="head">
+                  {% if review.avatar %}
+                    <div class="avatar"><img src="{{ review.avatar | imageUrl }}" alt="" /></div>
+                  {% else %}
+                    <div class="avatar"></div>
+                  {% endif %}
+                  <div class="meta">
+                    <div class="name">{{ review.name | renderString }}</div>
+                    <div class="role">{{ review.role | renderString }}</div>
+                    <div class="rating">
+                      {% for i in range(review.rating) %}
+                        ⭐
+                      {% endfor %}
+                    </div>
+                  </div>
+                </div>
+                <p class="text">{{ review.text | renderString }}</p>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+    .social-proof {
+      --ink-soft: rgba(255,255,255,.9);
+      --ink-dim: rgba(255,255,255,.6);
+      --hair: rgba(255,255,255,.1);
+      --card-bg: rgba(255,255,255,.04);
+      color: #fff;
+      padding: 5rem 0 4rem;
+      background: radial-gradient(800px 400px at 50% -200px, rgba(255,255,255,.05), transparent 60%), #000;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .social-proof h2 {
+      text-align: center;
+      font-weight: 900;
+      font-size: clamp(2rem,6vw,3rem);
+      margin-bottom: .8rem;
+      background: linear-gradient(90deg, #fff, #aaa);
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 10px rgba(255,255,255,.25);
+    }
+
+    .social-proof .lead {
+      text-align: center;
+      color: var(--ink-dim);
+      margin-bottom: 2.4rem;
+      font-size: 1.1rem;
+      text-shadow: 0 0 6px rgba(255,255,255,.2);
+    }
+
+    @keyframes scroll-left { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    @keyframes scroll-right { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+
+    .scroll-container {
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+      margin-bottom: 2rem;
+    }
+
+    .scroll-content {
+      display: flex;
+      gap: 1rem;
+      width: fit-content;
+    }
+
+    .scroll-left .scroll-content { animation: scroll-left 20s linear infinite; }
+    .scroll-right .scroll-content { animation: scroll-right 20s linear infinite; }
+    .scroll-content:hover { animation-play-state: paused; }
+
+    .review-card {
+      flex-shrink: 0;
+      width: 320px;
+      background: rgb(255 0 255 / 8%);
+      border: 1px solid var(--hair);
+      border-radius: 18px;
+      padding: 1.4rem;
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .review-card:hover {
+      border-color: rgba(255,255,255,.25);
+      box-shadow: 0 16px 40px rgba(0,0,0,.7), 0 0 18px rgba(255,255,255,.15);
+    }
+
+    .head {
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+      margin-bottom: .6rem;
+    }
+
+    .avatar {
+      background-image: url(https://cdn.vectorstock.com/i/500p/97/68/account-avatar-dark-mode-glyph-ui-icon-vector-44429768.jpg);
+      background-size: cover;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      border: 1px solid var(--hair);
+    }
+
+    .meta .name { font-weight: 800; color: #fff; text-shadow: 0 0 8px rgba(255,255,255,.25); }
+    .meta .role { color: var(--ink-dim); font-size: .9rem; font-weight: 600; }
+    .text { color: var(--ink-soft); line-height: 1.6; margin-top: .5rem; font-size: .95rem; text-shadow: 0 0 8px rgba(255,255,255,.1); }
+</style>

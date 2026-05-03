@@ -1,0 +1,212 @@
+<section class="pricing-section container" data-component-id="{{ componentId }}">
+  <div class="pricing-header">
+    {% if properties.title %}
+          <div class="nexus-badge">
+        {{ properties.badge_text | renderString }}
+      </div>
+    <h2 class="pricing-title">{{ properties.title | renderString }}</h2>
+    {% endif %}
+
+    {% if properties.subtitle %}
+    <p class="pricing-subtitle">{{ properties.subtitle | renderString }}</p>
+    {% endif %}
+  </div>
+  <div class="cards">
+    {% if properties.silver_visible %}
+    <div class="card silver">
+      <div class="icon-img" style="border-color: {{ properties.silver_border_color }};">
+        <img src="{{ properties.silver_icon }}" alt="{{ properties.silver_title }}">
+      </div>
+      <h2>{{ properties.silver_title }}</h2>
+      <ul>
+        {% for feature in properties.silver_features %}
+          {% if feature.type == '+' %}
+            <li class="yes">{{ feature.text }}</li>
+          {% else %}
+            <li class="no">{{ feature.text }}</li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+      <a href="{{ properties.silver_button_link }}" class="btn">{{ properties.silver_button_text }} - {{ properties.silver_price }}</a>
+    </div>
+    {% endif %}
+
+    {% if properties.gold_visible %}
+    <div class="card gold">
+      <div class="icon-img" style="border-color: {{ properties.gold_border_color }};">
+        <img src="{{ properties.gold_icon }}" alt="{{ properties.gold_title }}">
+      </div>
+      <h2>{{ properties.gold_title }}</h2>
+      <ul>
+        {% for feature in properties.gold_features %}
+          {% if feature.type == '+' %}
+            <li class="yes">{{ feature.text }}</li>
+          {% else %}
+            <li class="no">{{ feature.text }}</li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+      <a href="{{ properties.gold_button_link }}" class="btn">{{ properties.gold_button_text }} - {{ properties.gold_price }}</a>
+    </div>
+    {% endif %}
+
+    {% if properties.diamond_visible %}
+    <div class="card diamond">
+      <div class="icon-img" style="border-color: {{ properties.diamond_border_color }};">
+        <img src="{{ properties.diamond_icon }}" alt="{{ properties.diamond_title }}">
+      </div>
+      <h2>{{ properties.diamond_title }}</h2>
+      <ul>
+        {% for feature in properties.diamond_features %}
+          {% if feature.type == '+' %}
+            <li class="yes">{{ feature.text }}</li>
+          {% else %}
+            <li class="no">{{ feature.text }}</li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+      <a href="{{ properties.diamond_button_link }}" class="btn">{{ properties.diamond_button_text }} - {{ properties.diamond_price }}</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+.silver {
+  background: linear-gradient(rgb(0 0 0 / 76%), rgb(255 0 255 / 50%)), url('{{ properties.silver_background | imageUrl }}');
+  background-size: cover;
+  background-position: center;
+}
+.gold {
+  background: linear-gradient(rgb(0 0 0 / 76%), rgb(255 0 255 / 50%)), url('{{ properties.gold_background | imageUrl }}');
+  background-size: cover;
+  background-position: center;
+}
+.diamond {
+  background: linear-gradient(rgb(0 0 0 / 76%), rgb(255 0 255 / 50%)), url('{{ properties.diamond_background | imageUrl }}');
+  background-size: cover;
+  background-position: center;
+}
+
+  .pricing-header {
+  text-align: center;
+  margin-bottom: 100px;
+}
+
+.pricing-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.pricing-subtitle {
+  font-size: 1.1rem;
+  opacity: 0.85;
+}
+
+  .pricing-section {
+    padding: 80px 20px;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+  }
+
+  .card {
+    border-radius: 20px;
+    padding: 85px 30px 45px;
+    text-align: center;
+    position: relative;
+    border: 1px solid;
+    border: 2px solid;
+    border-color: rgb(255 0 255 / 44%);
+  }
+
+  .icon-img {
+    position: absolute;
+    top: -65px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 130px;
+    height: 130px;
+    background: #131313;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    padding: 15px;
+    border: 5px solid;
+  }
+
+  .icon-img img {
+    width: 80%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .card h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: white;
+    margin: 10px 0 28px;
+  }
+
+  .card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 40px;
+    text-align: left;
+    font-size: 1.18rem;
+    line-height: 1.9;
+    color: #e0e0e0;
+    font-weight: 500;
+  }
+
+  .card li::before {
+    font-weight: bold;
+    margin-right: 12px;
+    font-size: 1.4em;
+    position: relative;
+    top: 2px;
+  }
+
+  .card li.yes::before { content: "✔"; color: #4ade80; }
+  .card li.no::before  { content: "✖"; color: #f87171; }
+
+  .card .btn {
+    display: inline-block;
+    padding: 17px;
+    border: none;
+    border-radius: 12px;
+    background: rgb(255 0 255);
+    color: white;
+    font-size: 1.15rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card .btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: left 0.6s;
+  }
+
+  .card .btn:hover::before { left: 100%; }
+  .card .btn:hover { background: rgb(255 0 255 / 50%); }
+
+  @media (max-width: 992px) {
+    .cards { grid-template-columns: 1fr; gap: 70px; }
+    .card { padding-top: 95px; }
+    .icon-img { width: 120px; height: 120px; top: -60px; }
+  }
+</style>

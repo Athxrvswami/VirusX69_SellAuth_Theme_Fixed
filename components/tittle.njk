@@ -1,0 +1,82 @@
+<section class="text-loop">
+  <div class="track-wrapper">
+    <div class="track-line top-line"></div>
+    <div class="track" id="textTrack">
+      {% for i in range(10) %}
+        <div class="loop-text">{{ properties.text }}</div>
+      {% endfor %}
+    </div>
+    <div class="track-line bottom-line"></div>
+  </div>
+</section>
+
+<style>
+.text-loop {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  padding: 3rem 0;
+  box-sizing: border-box;
+}
+
+.track-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.track-line {
+  position: absolute;
+  left: 0;
+  width: 200%;
+  height: 2px;
+  background-color: rgba(255,255,255,0.5);
+  z-index: 1;
+}
+
+.top-line {
+  top: 0;
+}
+
+.bottom-line {
+  bottom: 0;
+}
+
+.track {
+  display: flex;
+  white-space: nowrap;
+  animation: slideLeft 15s linear infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.loop-text {
+  display: inline-block;
+  font-size: 6rem;
+  font-weight: 900;
+  color: rgba(255,255,255,0.5);
+  margin-right: 3rem;
+  user-select: none;
+  white-space: nowrap;
+  text-align: center;
+}
+
+@keyframes slideLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@media (max-width: 1024px) {
+  .loop-text {
+    font-size: 4rem;
+    margin-right: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .loop-text {
+    font-size: 3rem;
+    margin-right: 1.5rem;
+  }
+}
+</style>

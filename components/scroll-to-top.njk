@@ -1,0 +1,68 @@
+{% set show = properties.show or true %}
+{% set color = properties.color or '#0d6efd' %}
+{% set icon = properties.icon or 'fa-solid fa-arrow-up' %}
+
+{% if show %}
+  <div class="component scroll-to-top" data-component-id="{{ componentId }}">
+    <button
+      id="scrollToTopBtn"
+      class="scroll-to-top-btn"
+      style="background-color: {{ color }};"
+      aria-label="Scroll to top"
+    >
+      <i class="{{ icon }}"></i>
+    </button>
+  </div>
+
+  <style>
+    .scroll-to-top-btn {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 999;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 3rem;
+      height: 3rem;
+      font-size: 1.5rem;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .scroll-to-top-btn.show {
+      display: block;
+      opacity: 1;
+      transform: scale(1);
+    }
+    .scroll-to-top-btn.hide {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+  </style>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const scrollBtn = document.getElementById('scrollToTopBtn');
+
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+          scrollBtn.classList.add('show');
+          scrollBtn.classList.remove('hide');
+        } else {
+          scrollBtn.classList.remove('show');
+          scrollBtn.classList.add('hide');
+        }
+      });
+
+      scrollBtn.addEventListener('click', () => {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+{% endif %}

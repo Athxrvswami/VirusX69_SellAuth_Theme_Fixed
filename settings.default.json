@@ -1,0 +1,210 @@
+{
+  "templates": {
+    "shop": {
+      "layout": "master",
+      "components": {
+        "hero": {
+          "type": "hero",
+          "properties": {
+            "title": "Welcome to {{ shop.name }}!",
+            "subtitle": "{{ shop.description }}",
+            "cta": null,
+            "cta_text": null,
+            "show_searchbar": true,
+            "show_feedback_rating": true,
+            "show_products_sold": true,
+            "show_total_customers": true,
+            "alignment": "center",
+            "height": "medium",
+            "background_image": null,
+            "side_image": null
+          }
+        },
+        "products": {
+          "type": "products",
+          "properties": {
+            "title": "Shop",
+            "subtitle": null
+          }
+        },
+        "feedbacks": {
+          "type": "feedbacks",
+          "properties": {
+            "title": "Reviews",
+            "subtitle": null,
+            "amount": 4
+          }
+        },
+        "socials": {
+          "type": "socials",
+          "properties": {
+            "title": "Follow our Socials",
+            "subtitle": null
+          }
+        }
+      },
+      "components_order": [
+        "hero",
+        "products",
+        "feedbacks",
+        "socials"
+      ]
+    },
+    "cart": {
+      "layout": "master",
+      "components": {
+        "cart-page": {
+          "type": "cart-page",
+          "properties": []
+        }
+      },
+      "components_order": [
+        "cart-page"
+      ]
+    },
+    "product": {
+      "layout": "master",
+      "components": {
+        "product-page": {
+          "type": "product-page",
+          "properties": {
+            "hide_add_to_cart": false,
+            "hide_buy_now": false
+          }
+        }
+      },
+      "components_order": [
+        "product-page"
+      ]
+    },
+    "feedback": {
+      "layout": "master",
+      "components": {
+        "feedback-page": {
+          "type": "feedback-page",
+          "properties": []
+        }
+      },
+      "components_order": [
+        "feedback-page"
+      ]
+    },
+    "terms": {
+      "layout": "master",
+      "components": {
+        "terms-page": {
+          "type": "terms-page",
+          "properties": []
+        }
+      },
+      "components_order": [
+        "terms-page"
+      ]
+    },
+    "status": {
+      "layout": "master",
+      "components": {
+        "status-page": {
+          "type": "status-page",
+          "properties": []
+        }
+      },
+      "components_order": [
+        "status-page"
+      ]
+    },
+    "customer-dashboard": {
+      "layout": "master",
+      "components": {},
+      "components_order": []
+    },
+    "customer-invoices": {
+      "layout": "master",
+      "components": {},
+      "components_order": []
+    },
+    "customer-balance": {
+      "layout": "master",
+      "components": {},
+      "components_order": []
+    }
+  },
+  "global": {
+    "properties": {
+      "theme_color": "#00d4ff",
+      "primary_background_color": "#0a0c10",
+      "secondary_background_color": "#0d1117",
+      "primary_border_color": "#00d4ff1a",
+      "secondary_border_color": "#142238",
+      "font": "Space Grotesk",
+      "snow": false,
+      "snow_color": "#ffffff"
+    },
+    "components": {
+      "announcement": {
+        "text": null,
+        "link": null,
+        "link_text": null
+      },
+      "navbar": {
+        "show_shop_name": true,
+        "show_logo": true,
+        "left_links": [
+          {
+            "text": "Home",
+            "link": "/",
+            "shape": "regular"
+          },
+          {
+            "text": "Products",
+            "link": "/#products",
+            "shape": "regular"
+          },
+          {
+            "text": "Status",
+            "link": "/status",
+            "shape": "regular"
+          },
+          {
+            "text": "Feedback",
+            "link": "/feedback",
+            "shape": "regular"
+          }
+        ],
+        "right_links": [],
+        "hide_currency_selector": false,
+        "hide_customer_dashboard": false,
+        "hide_cart": false
+      },
+      "footer": {
+        "show_shop_name": true,
+        "show_logo": false,
+        "show_socials": true,
+        "links": [
+          {
+            "text": "Home",
+            "link": "/"
+          },
+          {
+            "text": "Products",
+            "link": "/#products"
+          },
+          {
+            "text": "Feedback",
+            "link": "/feedback"
+          },
+          {
+            "text": "Status",
+            "link": "/status",
+            "shape": "regular"
+          },
+          {
+            "text": "Terms of Service",
+            "link": "/terms"
+          }
+        ],
+        "copyright_text": "\u00a9 2025 virusx69. ALL RIGHTS RESERVED."
+      }
+    }
+  }
+}

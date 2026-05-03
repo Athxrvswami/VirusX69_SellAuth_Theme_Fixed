@@ -1,0 +1,246 @@
+<section class="payment-cta component" data-component-id="{{ componentId }}">
+  <div class="container">
+    <div class="payment-cta-box">
+      <div class="payment-cta-lines"></div>
+      <h2 class="payment-cta-title">{{ properties.title | default("Secure Payment Methods") }}</h2>
+      <p class="payment-cta-subtitle">{{ properties.subtitle | default("We use industry-leading security standards to protect your transactions") }}</p>
+      
+      <div class="payment-methods-grid">
+
+        {% if properties.show_bitcoin == true %}
+        <div class="payment-method">
+          <svg xmlns="http://www.w3.org/2000/svg" class="payment-method-icon" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M23.638 14.904c-1.602 6.43-8.113 10.34-14.542 8.736C2.67 22.05-1.244 15.525.362 9.105C1.962 2.67 8.475-1.243 14.9.358c6.43 1.605 10.342 8.115 8.738 14.548v-.002zm-6.35-4.613c.24-1.59-.974-2.45-2.64-3.03l.54-2.153l-1.315-.33l-.525 2.107c-.345-.087-.705-.167-1.064-.25l.526-2.127l-1.32-.33l-.54 2.165c-.285-.067-.565-.132-.84-.2l-1.815-.45l-.35 1.407s.975.225.955.236c.535.136.63.486.615.766l-1.477 5.92c-.075.166-.24.406-.614.314c.015.02-.96-.24-.96-.24l-.66 1.51l1.71.426l.93.242l-.54 2.19l1.32.327l.54-2.17c.36.1.705.19 1.05.273l-.51 2.154l1.32.33l.545-2.19c2.24.427 3.93.257 4.64-1.774c.57-1.637-.03-2.58-1.217-3.196c.854-.193 1.5-.76 1.68-1.93h.01zm-3.01 4.22c-.404 1.64-3.157.75-4.05.53l.72-2.9c.896.23 3.757.67 3.33 2.37zm.41-4.24c-.37 1.49-2.662.735-3.405.55l.654-2.64c.744.18 3.137.524 2.75 2.084v.006z"/>
+          </svg>
+          <span class="payment-method-name">Bitcoin</span>
+        </div>
+        {% endif %}
+
+        {% if properties.show_litecoin == true %}
+        <div class="payment-method">
+          <svg xmlns="http://www.w3.org/2000/svg" class="payment-method-icon" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M12 0a12 12 0 1 0 12 12A12 12 0 0 0 12 0zm-.262 3.678h2.584a.343.343 0 0 1 .33.435l-2.03 6.918l1.905-.582l-.408 1.385l-1.924.56l-1.248 4.214h6.676a.343.343 0 0 1 .328.437l-.582 2a.459.459 0 0 1-.44.33H6.733l1.723-5.822l-1.906.58l.42-1.361l1.91-.58l2.422-8.18a.456.456 0 0 1 .437-.334Z"/>
+          </svg>
+          <span class="payment-method-name">Litecoin</span>
+        </div>
+        {% endif %}
+
+        {% if properties.show_stripe == true %}
+        <div class="payment-method">
+          <svg xmlns="http://www.w3.org/2000/svg" class="payment-method-icon" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2Zm6.226 5.385c-.584 0-.937.164-.937.593c0 .468.607.674 1.36.93c1.228.415 2.844.963 2.851 2.993C11.5 11.868 9.924 13 7.63 13a7.662 7.662 0 0 1-3.009-.626V9.758c.926.506 2.095.88 3.01.88c.617 0 1.058-.165 1.058-.671c0-.518-.658-.755-1.453-1.041C6.026 8.49 4.5 7.94 4.5 6.11C4.5 4.165 5.988 3 8.226 3a7.29 7.29 0 0 1 2.734.505v2.583c-.838-.45-1.896-.703-2.734-.703Z"/>
+          </svg>
+          <span class="payment-method-name">Stripe</span>
+        </div>
+        {% endif %}
+
+        {% if properties.show_paypal == true %}
+        <div class="payment-method">
+          <svg xmlns="http://www.w3.org/2000/svg" class="payment-method-icon" viewBox="0 0 1025 1024">
+            <path fill="currentColor" d="M1018 434q-25 121-122 195.5T672 704H480q-38 0-64 32l-61 254q-3 14-15.5 24t-26.5 10H155q-14 0-21.5-10t-4.5-24l7-30h113q14 0 26.5-10t15.5-24l61-254q26-32 64-32h192q127 0 224-74.5T954 370q5-23 6-49V213l2.5 2l3.5 3q36 42 50.5 98t1.5 118zM544 576H352q-38 0-64 32l-61 254q-3 14-15.5 24T185 896H27q-14 0-21.5-10T1 862L191 42q3-13 22.5-27.5T248 0q302 3 339 3q64 0 142 25.5T838 90q36 42 50.5 98t1.5 118q-25 121-122 195.5T544 576zm0-384h-96q-32 0-42.5 6.5T384 224l-32 122q-4 13 12.5 25.5T395 384q10 0 43-1t41-1q72 0 115-30.5t43-78.5q0-41-21.5-61T544 192z"/>
+          </svg>
+          <span class="payment-method-name">PayPal</span>
+        </div>
+        {% endif %}
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .payment-cta {
+    padding: 2.5rem 0;
+    contain: layout style;
+  }
+  .payment-cta-box {
+    background: rgb(255 0 255 / 8%);
+    backdrop-filter: blur(12px);
+    padding: 2rem 4.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid;
+    border-radius: 20px;
+    border-color: rgb(255 0 255 / 44%);
+    will-change: transform;
+  }
+  .payment-cta-box::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, rgb(255 0 255 / 15%) 0%, rgb(255 0 255 / 8%) 50%, rgb(0 0 0 / 0%) 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .payment-cta-lines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.5;
+  }
+  .payment-cta-lines::before {
+    content: '';
+    position: absolute;
+    bottom: 15px;
+    left: 25px;
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle, rgb(255 0 255 / 15%) 0%, rgb(255 0 255 / 8%) 50%, rgb(0 0 0 / 0%) 70%);
+    border-radius: 50%;
+  }
+  .payment-cta-lines::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 50px;
+    width: 2px;
+    height: 40px;
+    background: radial-gradient(circle, rgb(255 0 255 / 15%) 0%, rgb(255 0 255 / 8%) 50%, rgb(0 0 0 / 0%) 70%);
+    transform: translateY(-50%) rotate(25deg);
+  }
+  .payment-cta-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+    position: relative;
+    z-index: 2;
+  }
+  .payment-cta-subtitle {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: white;
+    margin: 0 auto 2rem;
+    max-width: 600px;
+    opacity: 0.85;
+    position: relative;
+    z-index: 2;
+  }
+  .payment-methods-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+  .payment-method {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    border: 1px solid 1px solid rgb(85 155 247);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .payment-method::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, 
+      rgba(164, 78, 245, 0.05) 0%, 
+      rgba(164, 78, 245, 0.02) 50%, 
+      rgba(100, 200, 255, 0.02) 100%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  .payment-method:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgb(72 138 179);
+    transform: translateY(-2px);
+  }
+  .payment-method:hover::before {
+    opacity: 1;
+  }
+  .payment-method-icon {
+    width: 36px;
+    height: 36px;
+    color: white;
+    opacity: 0.85;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+  }
+  .payment-method:hover .payment-method-icon {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  .payment-method-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: white;
+    opacity: 0.9;
+    transition: opacity 0.3s ease;
+    position: relative;
+    z-index: 1;
+  }
+  .payment-method:hover .payment-method-name {
+    opacity: 1;
+  }
+  @media (max-width: 768px) {
+    .payment-cta {
+      padding: 2rem 0;
+    }
+    .payment-cta-box {
+      padding: 1.75rem 2.5rem;
+      margin: 0 1rem;
+    }
+    .payment-cta-title {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+    .payment-cta-subtitle {
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    .payment-methods-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    .payment-method {
+      padding: 1.25rem;
+    }
+    .payment-method-icon {
+      width: 40px;
+      height: 40px;
+    }
+    .payment-method-name {
+      font-size: 0.9rem;
+    }
+  }
+  @media (max-width: 480px) {
+    .payment-methods-grid {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .payment-method,
+    .payment-method::before,
+    .payment-method-icon,
+    .payment-method-name {
+      transition: none;
+    }
+    .payment-method:hover {
+      transform: none;
+    }
+    .payment-method:hover .payment-method-icon {
+      transform: none;
+    }
+  }
+</style>

@@ -1,0 +1,178 @@
+<section class="py-20 text-image-block alignment-{{ properties.alignment }} component" data-component-id="{{ componentId }}">
+  <div class="container">
+    <div class="row align-items-center">
+      <!-- Text Column -->
+      <div class="col-12 {{ 'col-lg-6' if properties.alignment != 'center' }}">
+        {% if properties.title %}
+        <div class="section-title">
+        <div class="nexus-badge">
+          {{ properties.badge_text | renderString }}
+        </div>
+          <h2>{{ properties.title | renderString }}</h2>
+        </div>
+        {% endif %}
+        {% if properties.subtitle %}
+        <div class="section-subtitle">
+          <p>{{ properties.subtitle | renderString }}</p>
+        </div>
+        {% endif %}
+        <p class="main-text">{{ properties.text | renderString }}</p>
+        <!-- Features -->
+        {% if properties.features %}
+        <div class="features-list">
+          {% for feature in properties.features %}
+            <div class="feature-item">
+              <span class="icon">{{ feature.icon }}</span> {{ feature.text }}
+            </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if properties.cta and properties.cta_text %}
+        <a href="{{ properties.cta | shopUrl }}" class="btn btn-primary">
+          {{ properties.cta_text }}
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="height: 1rem; width: 1rem; vertical-align: -0.125em">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </a>
+        {% endif %}
+      </div>
+      <!-- Image Column -->
+      <div class="col-12 {{ 'col-lg-6' if properties.alignment != 'center' }}">
+        <div class="image-container">
+          <img src="{{ properties.image | imageUrl }}" alt="" class="img-fluid" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+    .text-image-block {
+      color: #fff;
+      position: relative;
+      z-index: 1;
+    }
+
+    .text-image-block::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.45) 0%, rgb(255 0 255 / 0%) 18%, rgb(255 0 255 / 30%) 45%, rgb(255 0 255 / 0%) 82%, rgba(0, 0, 0, 0.45) 100%);
+      filter: blur(120px);
+      z-index: -1;
+    }
+
+    .text-image-block .section-title h2 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+      text-align: {{ properties.alignment }};
+      background: linear-gradient(90deg, #4ade80, #22c55e);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .text-image-block .section-subtitle p {
+      font-size: 1.25rem;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 2rem;
+      text-align: {{ properties.alignment }};
+    }
+
+    .text-image-block p.main-text {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 2rem;
+      text-align: {{ properties.alignment }};
+    }
+
+    .text-image-block .features-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .text-image-block .features-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      margin-bottom: 2.5rem;
+      padding-left: 1rem;
+      padding-right: 1rem;
+      box-sizing: border-box;
+    }
+
+    @media (max-width: 576px) {
+      .text-image-block .features-list {
+        gap: 0.75rem 0.75rem;
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+      }
+    }
+
+    .text-image-block .feature-item {
+      flex: 1 1 calc(50% - 1rem);
+      min-width: 160px;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.7rem 1rem;
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .text-image-block .feature-item .icon {
+      font-size: 1.2rem;
+      color: #4ade80;
+    }
+    .text-image-block .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.7rem;
+      font-weight: 600;
+      border-radius: 12px;
+      border: none;
+      text-decoration: none;
+    }
+
+    .text-image-block .image-container img {
+      width: 100%;
+      height: auto;
+      border-radius: 20px;
+      object-fit: cover;
+    }
+
+    @media (max-width: 992px) {
+      .text-image-block .features-list {
+        flex-direction: column;
+      }
+      .text-image-block .section-title h2,
+      .text-image-block .section-subtitle p,
+      .text-image-block p.main-text {
+        text-align: center;
+      }
+    }
+    .text-image-block {
+      overflow-x: hidden;
+    }
+
+    @media (max-width: 576px) {
+      .text-image-block .container {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+    }
+
+    .text-image-block::before {
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120%;
+}
+  </style>

@@ -1,0 +1,306 @@
+<style>
+:root {
+  --brand: #A44EF5;
+  --icon-default: #fff;
+  --icon-hover: #4387b2;
+}
+
+.navbar {
+  background: none !important;
+  transition: background 0.3s cubic-bezier(.4,0,.2,1), 
+              backdrop-filter 0.3s cubic-bezier(.4,0,.2,1),
+              box-shadow 0.3s cubic-bezier(.4,0,.2,1);
+  box-shadow: none !important;
+  border-bottom: none;
+  z-index: 1030;
+  position: sticky;
+  top: 0;
+}
+.navbar-glass {
+  background: rgba(18, 18, 24, 0.67) !important;
+  backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: 0 8px 32px 0 rgba(10, 10, 20, 0.22);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.navbar-nav.me-auto {
+  margin-left: auto !important;
+  margin-right: auto !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.navbar-nav.me-auto .nav-link,
+.navbar-nav.me-auto .btn {
+  color: #fff !important;
+  background: none !important;
+  transition: color 0.22s, background 0.18s;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border: none;
+  font-size: 1.04rem;
+  padding: 0.38rem 1.1rem;
+  border-radius: 0.5rem;
+  box-shadow: none;
+  min-height: 40px;
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.navbar-nav.me-auto .nav-link:hover,
+.navbar-nav.me-auto .btn:hover {
+  color: rgb(255 0 255) !important;
+  background: rgb(255 0 255 / 18%) !important;
+  backdrop-filter: blur(7px) !important;
+}
+
+.navbar-nav.gap-3 .btn-outline-primary,
+.navbar-nav .cart .btn {
+  background: rgb(255 0 255 / 10%);
+  color: #bf40bf !important;
+  border: 1.2px solid #bf40bf;
+  transition: background 0.16s, color 0.16s, box-shadow 0.16s;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  letter-spacing: 0.01em;
+  font-size: 1.01rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  min-height: 40px;
+  padding: 0.38rem 1.1rem;
+  line-height: 1.2;
+  justify-content: center;
+  backdrop-filter: none;
+
+  border-width: 2px !important;
+  border-color: rgb(255 0 255 / 72%) !important;
+  background-color: #ffffff0d !important;
+  height: 40px !important;
+
+}
+.navbar-nav.gap-3 .btn-outline-primary:hover,
+.navbar-nav .cart .btn:hover {
+  background: rgb(255 0 255 / 18%) !important;
+  color: #fff !important;
+  backdrop-filter: blur(7px) !important;
+}
+
+.cart .count {
+  background: #A44EF5;
+  color: #fff;
+  font-size: 0.90em;
+  font-weight: bold;
+  border-radius: 1em;
+  padding: 0.12em 0.55em;
+  margin-left: 0.3em;
+  vertical-align: middle;
+  box-shadow: 0 1px 4px #A44EF588;
+  display: inline-block;
+  transition: background 0.18s;
+}
+
+.navbar-brand img {
+  max-height: 34px;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+.icon {
+  display: inline-block;
+  vertical-align: middle;
+  width: 1.25em;
+  height: 1.25em;
+  fill: var(--icon-default);
+  transition: fill 0.18s cubic-bezier(.4,0,.2,1);
+}
+.btn-outline-primary .icon,
+.cart .btn .icon,
+.btn .icon {
+  fill: var(--icon-default);
+}
+.btn-outline-primary:hover .icon,
+.cart .btn:hover .icon,
+.btn:hover .icon {
+  fill: rgb(255 0 255);
+}
+
+.navbar-nav .btn, .navbar-nav .nav-link {
+  min-height: 40px !important;
+  padding-top: 0.38rem !important;
+  padding-bottom: 0.38rem !important;
+  font-size: 1.04rem !important;
+}
+@media (max-width: 991.98px) {
+  .navbar-nav.me-auto {
+    justify-content: flex-start;
+    gap: 0.6rem;
+  }
+  .navbar-nav.gap-3 {
+    gap: 0.35rem !important;
+  }
+  .navbar .container {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+  .navbar-nav .btn, .navbar-nav .nav-link {
+    min-height: 44px !important;
+    padding-top: 0.45rem !important;
+    padding-bottom: 0.45rem !important;
+    font-size: 1rem !important;
+  }
+  .navbar-brand img {
+    max-height: 28px;
+    margin-right: 0.35rem;
+  }
+}
+@media (max-width: 575.98px) {
+  .navbar-nav.me-auto {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.18rem;
+  }
+  .navbar-nav.gap-3 {
+    flex-direction: row;
+    gap: 0.15rem !important;
+  }
+  .navbar .container {
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+  }
+}
+</style>
+<nav class="navbar navbar-expand-lg component" data-component-id="navbar">
+  <div class="container py-2">
+    {% if global.components.navbar.show_shop_name or global.components.navbar.show_logo %}
+    <a class="navbar-brand fw-bold d-flex align-items-center" href="{{ '/' | shopUrl }}">
+      {% if global.components.navbar.show_logo and shop.image_url %}
+      <img src="{{ shop.image_url }}" alt="{{ shop.name }}" />
+      {% endif %}
+      {% if global.components.navbar.show_shop_name %}
+      <span>{{ shop.name }}</span>
+      {% endif %}
+    </a>
+    {% endif %}
+    <div class="d-flex gap-2">
+      {% if not global.components.navbar.hide_cart %}
+        <div class="cart d-md-none">
+          <a class="btn" href="{{ '/cart' | shopUrl }}">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 42 42"><path d="M40.5 12.5c0-1.48-.311-2-1.872-2H11.726l-.801-5c-.109-1.46-.85-2-2.421-2H2.501C1.02 3.5.5 3.99.5 5.5v1c0 1.551.52 2 2.001 2h3.722l3.282 19c.35 1.04 1.311 1.95 3.001 2h22.012c1.75 0 2.57-.359 3.002-2l2.98-15zm-7.023 12H13.696l-1.471-9h22.951l-1.699 9zm-19.97 12a4 4 0 0 0 4.002 4a4 4 0 1 0 0-8a4 4 0 0 0-4.002 4zm13.007 0a4 4 0 0 0 4.002 4a4 4 0 1 0 0-8a4 4 0 0 0-4.002 4z"/></svg>
+            <template x-if="appCart.countWithQuantities > 0">
+              <span class="count">
+                <span x-text="appCart.countWithQuantities > 9 ? '9+' : appCart.countWithQuantities"></span>
+              </span>
+            </template>
+          </a>
+        </div>
+      {% endif %}
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        {% for link in global.components.navbar.left_links %}
+        <li class="nav-item">
+          <a
+            class="{% if link.shape == 'button' %}btn btn-outline-primary{% else %}nav-link d-flex align-items-center gap-2{% endif %}"
+            href="{{ link.link | shopUrl }}"
+            {% if link.new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}
+          >
+            {% if link.icon and link.icon != '' %}
+              <i class="{{ link.icon }} nav-link-icon"></i>
+            {% endif %}
+            <span>{{ link.text | default('New Link') }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+      <ul class="navbar-nav gap-3">
+        {% for link in global.components.navbar.right_links %}
+          <li class="nav-item">
+            <a
+              class="{{ 'btn btn-outline-primary' if link.shape == 'button' else 'nav-link' }}"
+              href="{{ link.link | shopUrl }}"
+              {% if link.new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}
+              >{{ link.text | default('New Link') }}</a
+            >
+          </li>
+        {% endfor %}
+        {% if not global.components.navbar.hide_currency_selector %}
+          {% if currency_rates_usd | length > 1 %}
+            <div class="currency-selector lg">
+              <select>
+                {% for code, rate in currency_rates_usd %}
+                  <option value="{{ code }}">
+                    <span class="d-flex align-items-center justify-content-between">
+                      <span>
+                        <span class="symbol">{{ currency_symbols[code] }}</span>
+                        <span class="code">{{ code.toUpperCase() }}</span>
+                      </span>
+                      {% if code.toUpperCase() == currency %}
+                        <span class="default">Default</span>
+                      {% endif %}
+                    </span>
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+          {% endif %}
+        {% endif %}
+
+        {% if not global.components.navbar.hide_customer_dashboard %}
+          <li class="nav-item user">
+            {% if shop_customer %}
+              <a href="{{ '/customer/dashboard' | shopUrl }}" class="btn btn-outline-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 15 15"><path d="M7.5.875a3.625 3.625 0 0 0-1.006 7.109c-1.194.145-2.218.567-2.99 1.328c-.982.967-1.479 2.408-1.479 4.288a.475.475 0 1 0 .95 0c0-1.72.453-2.88 1.196-3.612c.744-.733 1.856-1.113 3.329-1.113s2.585.38 3.33 1.113c.742.733 1.195 1.892 1.195 3.612a.475.475 0 1 0 .95 0c0-1.88-.497-3.32-1.48-4.288c-.77-.76-1.795-1.183-2.989-1.328A3.627 3.627 0 0 0 7.5.875ZM4.825 4.5a2.675 2.675 0 1 1 5.35 0a2.675 2.675 0 0 1-5.35 0Z" clip-rule="evenodd"/></svg>
+                <span class="d-md-none">My Account</span>
+              </a>
+            {% else %}
+              <button type="button" data-bs-toggle="modal" data-bs-target="#customer-login-modal" class="btn btn-outline-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 15 15"><path d="M7.5.875a3.625 3.625 0 0 0-1.006 7.109c-1.194.145-2.218.567-2.99 1.328c-.982.967-1.479 2.408-1.479 4.288a.475.475 0 1 0 .95 0c0-1.72.453-2.88 1.196-3.612c.744-.733 1.856-1.113 3.329-1.113s2.585.38 3.33 1.113c.742.733 1.195 1.892 1.195 3.612a.475.475 0 1 0 .95 0c0-1.88-.497-3.32-1.48-4.288c-.77-.760-1.795-1.183-2.989-1.328A3.627 3.627 0 0 0 7.5.875ZM4.825 4.5a2.675 2.675 0 1 1 5.35 0a2.675 2.675 0 0 1-5.35 0Z" clip-rule="evenodd"/></svg>
+                <span class="d-md-none">Login or Register</span>
+              </button>
+            {% endif %}
+          </li>
+        {% endif %}
+
+        {% if not global.components.navbar.hide_cart %}
+          <li class="nav-item cart d-none d-lg-block">
+            <a class="btn btn-outline-primary" href="{{ '/cart' | shopUrl }}">
+              <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 42 42"><path d="M40.5 12.5c0-1.48-.311-2-1.872-2H11.726l-.801-5c-.109-1.46-.85-2-2.421-2H2.501C1.02 3.5.5 3.99.5 5.5v1c0 1.551.52 2 2.001 2h3.722l3.282 19c.35 1.04 1.311 1.95 3.001 2h22.012c1.75 0 2.57-.359 3.002-2l2.98-15zm-7.023 12H13.696l-1.471-9h22.951l-1.699 9zm-19.97 12a4 4 0 0 0 4.002 4a4 4 0 1 0 0-8a4 4 0 0 0-4.002 4zm13.007 0a4 4 0 0 0 4.002 4a4 4 0 1 0 0-8a4 4 0 0 0-4.002 4z"/></svg>
+              <template x-if="appCart.countWithQuantities > 0">
+                <span class="count">
+                  <span x-text="appCart.countWithQuantities > 9 ? '9+' : appCart.countWithQuantities"></span>
+                </span>
+              </template>
+            </a>
+          </li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const navbar = document.querySelector('.navbar');
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 20) {
+        navbar.classList.add('navbar-glass');
+      } else {
+        navbar.classList.remove('navbar-glass');
+      }
+    });
+  });
+</script>
